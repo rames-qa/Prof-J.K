@@ -1219,28 +1219,50 @@
             }
         }
 
-        .btn-whatsapp {
-            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-            color: var(--white);
-            border: 1px solid rgba(134, 239, 172, 0.35);
-            padding: 10px 20px;
-            border-radius: 9px;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
+         /* WHATSAPP CONTACT STYLING */
+        .whatsapp-link {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            font-size: 0.9rem;
-            letter-spacing: -0.005em;
-            box-shadow: 0 4px 14px rgba(22, 163, 74, 0.28);
-            transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+            justify-content: center;
+            gap: 8px;
+            color: #25D366 !important;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        body.light-mode .whatsapp-link {
+            color: #15803d !important;
+        }
+
+        .whatsapp-link:hover {
+            text-decoration: underline;
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            background: #25D366;
+            color: #0f172a;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
         }
 
         .btn-whatsapp:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 18px rgba(22, 163, 74, 0.38);
-            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+            box-shadow: 0 8px 18px rgba(37, 211, 102, 0.42);
+        }
+
+        .wa-icon {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
         }
     </style>
 </head>
