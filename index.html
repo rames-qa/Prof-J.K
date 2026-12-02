@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Prof. K. Jayaraman (Prof KJ) — Academic Evangelist, Former ISRO & DRDO Scientist, Systems Engineering Leader, and Chief Architect of 'Learn by Doing' (LeaD) Practices.">
+    <meta name="description" content="Prof. K. Jayaraman (Prof KJ) — Academic Evangelist, Former ISRO &amp; DRDO Scientist, Systems Engineering Leader, and Chief Architect of 'Learn by Doing' (LeaD) Practices.">
     <title>Prof. K. Jayaraman (Prof KJ) | Academic Visionary &amp; Industry Mentor</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,9 @@
             --shadow-lg: 0 16px 36px rgba(15, 41, 66, 0.14);
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -287,7 +289,7 @@
         .main-content {
             margin-left: var(--sidebar-width);
             width: calc(100% - var(--sidebar-width));
-            padding: 34px 44px 48px 44px;
+            padding: 34px 44px 48px;
             min-width: 0;
         }
 
@@ -410,17 +412,26 @@
             position: relative;
             z-index: 1;
             margin-top: 24px;
-            display: flex;
-            flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(150px, 195px));
             gap: 12px;
-            align-items: center;
+            align-items: stretch;
+        }
+
+        .hero-actions > button,
+        .hero-actions > a {
+            width: 100%;
+            min-height: 44px;
+            justify-content: center;
+            text-align: center;
+            white-space: nowrap;
         }
 
         .btn-primary {
             background: linear-gradient(135deg, #e0820b 0%, var(--accent-hover) 100%);
             color: var(--white);
             border: none;
-            padding: 10px 20px;
+            padding: 10px 18px;
             border-radius: 9px;
             font-weight: 600;
             cursor: pointer;
@@ -444,7 +455,7 @@
             background: rgba(255, 255, 255, 0.1);
             color: var(--white);
             border: 1px solid rgba(255, 255, 255, 0.28);
-            padding: 10px 20px;
+            padding: 10px 18px;
             border-radius: 9px;
             font-weight: 600;
             cursor: pointer;
@@ -1082,7 +1093,15 @@
             color: #991b1b;
         }
 
-        /* ================= CONTACT & LIGHTBOX ================= */
+        /* ================= CONTACT & EQUAL CARDS ================= */
+        #contact .grid-3,
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            align-items: stretch;
+        }
+
         .contact-card {
             background: linear-gradient(145deg, var(--primary) 0%, var(--secondary) 100%);
             color: var(--white);
@@ -1091,6 +1110,12 @@
             text-align: center;
             box-shadow: var(--shadow-md);
             border: 1px solid rgba(255, 255, 255, 0.1);
+            height: 100%;
+            min-height: 185px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
         }
 
         .contact-card h4 {
@@ -1113,7 +1138,7 @@
             display: inline-block;
             margin-top: 12px;
             background: #10b981;
-            color: var(--white) !important;
+            color: var(--white);
             padding: 10px 22px;
             border-radius: 999px;
             font-weight: 700;
@@ -1127,54 +1152,8 @@
             transform: translateY(-1px);
         }
 
-        .lightbox-modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(8, 22, 36, 0.93);
-            backdrop-filter: blur(6px);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            padding: 25px;
-            flex-direction: column;
-        }
-
-        .lightbox-modal.open {
-            display: flex;
-        }
-
-        .lightbox-modal img {
-            max-width: 92vw;
-            max-height: 80vh;
-            border-radius: 12px;
-            border: 3px solid var(--accent);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-        }
-
-        .lightbox-caption {
-            color: var(--white);
-            margin-top: 14px;
-            font-size: 1.02rem;
-            font-weight: 600;
-            text-align: center;
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 22px;
-            right: 28px;
-            background: var(--accent);
-            color: var(--white);
-            border: none;
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
         /* ================= RESPONSIVE BREAKPOINTS ================= */
-        @media (max-width: 920px) {
+        @media (max-width: 900px) {
             .mobile-topbar {
                 display: flex;
             }
@@ -1192,77 +1171,23 @@
             .main-content {
                 margin-left: 0;
                 width: 100%;
-                padding: 82px 16px 32px 16px;
+                padding: 84px 20px 36px;
             }
 
-            .hero-banner {
-                padding: 28px 22px;
-                border-radius: 14px;
+            .hero-actions {
+                grid-template-columns: repeat(2, 1fr);
             }
 
-            .hero-banner h1 {
-                font-size: 1.62rem;
-            }
-
-            .quote-showcase {
-                padding: 22px 20px;
-            }
-
-            .quote-text {
-                font-size: 1.2rem;
-            }
-
-            .panel,
-            .notice-board-panel {
-                padding: 22px 18px;
-                border-radius: 14px;
+            #contact .grid-3,
+            .contact-grid {
+                grid-template-columns: 1fr;
             }
         }
 
-         /* WHATSAPP CONTACT STYLING */
-        .whatsapp-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            color: #25D366 !important;
-            font-weight: 700;
-            text-decoration: none;
-        }
-        body.light-mode .whatsapp-link {
-            color: #15803d !important;
-        }
-
-        .whatsapp-link:hover {
-            text-decoration: underline;
-        }
-
-        .btn-whatsapp {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 10px 20px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 14px;
-            background: #25D366;
-            color: #0f172a;
-            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
-            transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
-        }
-
-        .btn-whatsapp:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.06);
-            box-shadow: 0 8px 18px rgba(37, 211, 102, 0.42);
-        }
-
-        .wa-icon {
-            width: 18px;
-            height: 18px;
-            flex-shrink: 0;
+        @media (max-width: 480px) {
+            .hero-actions {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
