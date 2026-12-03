@@ -889,167 +889,104 @@
             margin-bottom: 4px;
         }
 
-       /* ================= GALLERY ================= */
-.filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 22px;
-}
+        /* ================= GALLERY ================= */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
 
-.filter-btn {
-    padding: 7px 15px;
-    border: 1px solid #cbd5e1;
-    background: var(--white);
-    border-radius: 999px;
-    font-size: 0.83rem;
-    font-weight: 600;
-    cursor: pointer;
-    color: var(--text-dark);
-    transition: all 0.2s ease;
-}
+        .filter-btn {
+            padding: 7px 15px;
+            border: 1px solid #cbd5e1;
+            background: var(--white);
+            border-radius: 999px;
+            font-size: 0.83rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-dark);
+            transition: all 0.2s ease;
+        }
 
-.filter-btn.active,
-.filter-btn:hover {
-    background: var(--primary);
-    color: var(--white);
-    border-color: var(--primary);
-    box-shadow: 0 3px 10px rgba(15, 41, 66, 0.14);
-}
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+            box-shadow: 0 3px 10px rgba(15, 41, 66, 0.14);
+        }
 
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 22px;
-}
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
 
-.gallery-card {
-    background: var(--white);
-    border: 1px solid var(--border-subtle);
-    border-radius: 14px;
-    overflow: hidden;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
+        .gallery-card {
+            background: var(--white);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
 
-.gallery-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
-}
+        .gallery-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
 
-.gallery-media-wrapper {
-    width: 100%;
-    height: 225px;
-    background: var(--primary);
-    overflow: hidden;
-    cursor: pointer;
-    flex-shrink: 0;
-}
+        .gallery-media-wrapper {
+            width: 100%;
+            height: 225px;
+            background: var(--primary);
+            overflow: hidden;
+            cursor: pointer;
+        }
 
-.gallery-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-    display: block;
-    transition: transform 0.35s ease;
-}
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            transition: transform 0.35s ease;
+        }
 
-.gallery-card:hover img {
-    transform: scale(1.04);
-}
+        .gallery-card:hover img {
+            transform: scale(1.04);
+        }
 
-.gallery-card video,
-.gallery-card iframe {
-    width: 100%;
-    height: 225px;
-    object-fit: cover;
-    display: block;
-    border: none;
-}
+        .gallery-card video,
+        .gallery-card iframe {
+            width: 100%;
+            height: 225px;
+            object-fit: cover;
+            display: block;
+            border: none;
+        }
 
-.gallery-meta {
-    padding: 15px 16px;
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 12px;
-}
+        .gallery-meta {
+            padding: 15px 16px;
+        }
 
-.gallery-cat {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    color: var(--accent-hover);
-    text-transform: uppercase;
-}
+        .gallery-cat {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: var(--accent-hover);
+            text-transform: uppercase;
+        }
 
-.gallery-title {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--primary);
-    margin-top: 4px;
-    line-height: 1.4;
-}
-
-.gallery-actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border-subtle);
-}
-
-.btn-view-media,
-.btn-save-media {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 6px 12px;
-    border-radius: 8px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.btn-view-media {
-    background: transparent;
-    border: 1px solid #cbd5e1;
-    color: var(--text-dark);
-}
-
-.btn-view-media:hover {
-    border-color: var(--primary);
-    color: var(--primary);
-    background: #f8fafc;
-}
-
-.btn-save-media {
-    background: var(--primary);
-    border: 1px solid var(--primary);
-    color: var(--white);
-    margin-left: auto;
-}
-
-.btn-save-media:hover {
-    background: var(--accent-hover);
-    border-color: var(--accent-hover);
-    transform: translateY(-1px);
-    box-shadow: 0 3px 8px rgba(15, 41, 66, 0.16);
-}
-
-.btn-save-media:disabled {
-    opacity: 0.65;
-    cursor: wait;
-    transform: none;
-}
+        .gallery-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 4px;
+            line-height: 1.4;
+        }
 
         /* ================= SUPER ADMIN CMS DASHBOARD ================= */
         .admin-tabs {
@@ -2549,102 +2486,14 @@
             } catch (e) {}
             return '';
         }
-     function getMediaExtension(url, type) {
-    const cleanUrl = url.split('?')[0];
-    const match = cleanUrl.match(/\.(jpg|jpeg|png|webp|gif|mp4)$/i);
-    if (match) return match[0].toLowerCase();
-    return type === 'video' ? '.mp4' : '.jpg';
-}
 
-function buildSafeFileName(title, ext) {
-    const baseName = (title || 'gallery_media')
-        .replace(/[^a-z0-9\s-]/gi, '')
-        .trim()
-        .replace(/\s+/g, '_')
-        .substring(0, 60);
-
-    return `${baseName || 'gallery_media'}${ext}`;
-}
-
-function triggerFileDownload(blob, fileName) {
-    const blobUrl = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = blobUrl;
-    link.download = fileName;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
-}
-
-async function downloadGalleryMedia(url, title, type, btnElement) {
-    const originalHTML = btnElement ? btnElement.innerHTML : '';
-
-    if (btnElement) {
-        btnElement.disabled = true;
-        btnElement.innerHTML = 'Saving...';
-    }
-
-    try {
-        const response = await fetch(url);
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-        const blob = await response.blob();
-        const ext = getMediaExtension(url, type);
-        const fileName = buildSafeFileName(title, ext);
-
-        triggerFileDownload(blob, fileName);
-    } catch (err) {
-        console.error('Direct download failed, opening file in new tab:', err);
-        window.open(url, '_blank', 'noopener,noreferrer');
-    } finally {
-        if (btnElement) {
-            btnElement.disabled = false;
-            btnElement.innerHTML = originalHTML;
-        }
-    }
-}
-
-function renderGallery() {
-    const container = document.getElementById('galleryContainer');
-    if (!container) return;
-
-    // Your gallery rendering logic goes here
-}
-    const items = activeGalleryCategory === 'All Events'
-        ? siteData.gallery
-        : siteData.gallery.filter(item => item.category === activeGalleryCategory);
-
-    if (items.length === 0) {
-        container.innerHTML = `<p style="color: var(--text-muted); grid-column: 1/-1;">No media available in this category.</p>`;
-        return;
-    }
-
-    container.innerHTML = items.map(item => `
-        <div class="gallery-card">
-            <div class="gallery-media-wrapper" onclick="openLightbox(${item.id})">
-                ${item.type === 'video'
-                    ? `<video src="${item.src}" muted preload="metadata"></video>`
-                    : `<img src="${item.src}" alt="${item.title}" loading="lazy">`
-                }
-            </div>
-            <div class="gallery-meta">
-                <div>
-                    <div class="gallery-cat">${item.category}</div>
-                    <div class="gallery-title">${item.title}</div>
-                </div>
-                <div class="gallery-actions">
-                    <button type="button" class="btn-view-media" onclick="openLightbox(${item.id})">
-                        Full View
-                    </button>
-                    <button type="button" class="btn-save-media" onclick="downloadGalleryMedia('${item.src}', '${item.title.replace(/'/g, "\\'")}', '${item.type}', this)">
-                        ⬇ Save ${item.type === 'video' ? 'Video' : 'Photo'}
-                    </button>
-                </div>
-            </div>
-        </div>
-    `).join('');
-}
+        function renderGallery() {
+            const filterBar = document.getElementById('galleryFilterBar');
+            filterBar.innerHTML = galleryCategories.map(cat => {
+                const label = cat === 'All' ? 'All Events' : (cat === 'Achievements' ? 'Achievements & Honors' : cat);
+                const activeClass = currentGalleryFilter === cat ? 'active' : '';
+                return `<button type="button" class="filter-btn ${activeClass}" onclick="filterGallery('${escapeJsSingle(cat)}')">${escapeHtml(label)}</button>`;
+            }).join('');
 
             const container = document.getElementById('galleryContainer');
             const filtered = currentGalleryFilter === 'All'
