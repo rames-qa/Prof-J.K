@@ -2364,49 +2364,29 @@
             }
         });
 
-		async function toggleSuperAdmin() {
-		    const btn = document.getElementById('adminToggleBtn');
-		    if (!isSuperAdmin) {
-		        const email = prompt('Admin@1234');
-		        if (!email) return;
-		        const password = prompt('1234');
-		        if (!password) return;
-
-		        if (sbClient) {
-		            const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
-		            if (error || !data.user) {
-		                alert('Supabase login failed: ' + (error ? error.message : 'Invalid credentials'));
-		                return;
-		            }
-		            const { data: adminRow, error: roleErr } = await sbClient
-		                .from('admin_users')
-		                .select('user_id')
-		                .eq('user_id', data.user.id)
-		                .maybeSingle();
-
-		            if (roleErr || !adminRow) {
-		                await sbClient.auth.signOut();
-		                alert('Access denied: This user is not in admin_users.');
-		                return;
-		            }
-		        }
-
-		        isSuperAdmin = true;
-		        btn.textContent = '🔓 Super Admin Active (Logout)';
-		        btn.classList.add('unlocked');
-		        renderSidebarNav();
-		        populateAdminForms();
-		        await fetchNoticesFromSupabase();
-		        navigateTo('admin');
-		    } else {
-		        if (sbClient) await sbClient.auth.signOut();
-		        isSuperAdmin = false;
-		        btn.textContent = '🔒 Super Admin Login';
-		        btn.classList.remove('unlocked');
-		        renderSidebarNav();
-		        navigateTo('home');
-		    }
-		}
+        function toggleSuperAdmin() {
+            const btn = document.getElementById('adminToggleBtn');
+            if (!isSuperAdmin) {
+                const pin = prompt('Enter Super Admin PIN:');
+                if (pin === siteState.adminPin) {
+                    isSuperAdmin = true;
+                    btn.textContent = '🔓 Super Admin Active (Logout)';
+                    btn.classList.add('unlocked');
+                    renderSidebarNav();
+                    populateAdminForms();
+                    fetchNoticesFromSupabase();
+                    navigateTo('admin');
+                } else if (pin !== null) {
+                    alert('Invalid Super Admin PIN.');
+                }
+            } else {
+                isSuperAdmin = false;
+                btn.textContent = '🔒 Super Admin Login';
+                btn.classList.remove('unlocked');
+                renderSidebarNav();
+                navigateTo('home');
+            }
+        }
 
         function switchAdminTab(tabKey, btnEl) {
             document.querySelectorAll('.admin-tab-btn').forEach(b => {
