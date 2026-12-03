@@ -1263,6 +1263,47 @@
                 grid-template-columns: 1fr;
             }
         }
+		@media (max-width: 480px) {
+		            .hero-actions {
+		                grid-template-columns: 1fr;
+		            }
+		        }
+
+		        .site-bottom-footer {
+		            max-width: 1220px;
+		            margin: 28px auto 0;
+		            padding: 16px 22px;
+		            background: var(--white);
+		            border: 1px solid var(--border-subtle);
+		            border-radius: 12px;
+		            box-shadow: var(--shadow-sm);
+		            display: flex;
+		            flex-wrap: wrap;
+		            align-items: center;
+		            justify-content: center;
+		            gap: 10px;
+		            font-size: 0.88rem;
+		            color: var(--text-muted);
+		            text-align: center;
+		        }
+
+		        .site-bottom-footer a {
+		            color: var(--primary);
+		            font-weight: 600;
+		            text-decoration: none;
+		        }
+
+		        .site-bottom-footer a:hover {
+		            color: var(--accent-hover);
+		            text-decoration: underline;
+		        }
+
+		        .footer-divider {
+		            color: #94a3b8;
+		        }
+		    </style>
+		</head>
+		<body>
     </style>
 </head>
 <body>
@@ -1729,8 +1770,18 @@
                     </div>
                 </div>
             </div>
-        </div>
-
+        </div>	
+		<footer class="site-bottom-footer">
+		    <span>© 2026 Ramesh Kumar K | Software Automation Developer</span>
+		    <span class="footer-divider">•</span>
+		    <a href="tel:+919632758871">
+		        📞 +91 9632758871
+		    </a>
+		    <span class="footer-divider">•</span>
+		    <a href="mailto:rameshkumar93.68@gmail.com">
+		        ✉️ rameshkumar93.68@gmail.com
+		    </a>
+		</footer>
     </main>
 
     <!-- FULL-SCREEN HIGH-CLARITY LIGHTBOX MODAL -->
