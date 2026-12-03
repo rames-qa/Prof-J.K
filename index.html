@@ -2550,13 +2550,44 @@
             return '';
         }
 
-        function renderGallery() {
-            const filterBar = document.getElementById('galleryFilterBar');
-            filterBar.innerHTML = galleryCategories.map(cat => {
-                const label = cat === 'All' ? 'All Events' : (cat === 'Achievements' ? 'Achievements & Honors' : cat);
-                const activeClass = currentGalleryFilter === cat ? 'active' : '';
-                return `<button type="button" class="filter-btn ${activeClass}" onclick="filterGallery('${escapeJsSingle(cat)}')">${escapeHtml(label)}</button>`;
-            }).join('');
+      function renderGallery() {
+    const container = document.getElementById('galleryContainer');
+    if (!container) return;
+
+    const items = activeGalleryCategory === 'All Events'
+        ? siteData.gallery
+        : siteData.gallery.filter(item => item.category === activeGalleryCategory);
+
+    if (items.length === 0) {
+        container.innerHTML = `<p style="color: var(--text-muted); grid-column: 1/-1;">No media available in this category.</p>`;
+        return;
+    }
+
+    container.innerHTML = items.map(item => `
+        <div class="gallery-card">
+            <div class="gallery-media-wrapper" onclick="openLightbox(${item.id})">
+                ${item.type === 'video'
+                    ? `<video src="${item.src}" muted preload="metadata"></video>`
+                    : `<img src="${item.src}" alt="${item.title}" loading="lazy">`
+                }
+            </div>
+            <div class="gallery-meta">
+                <div>
+                    <div class="gallery-cat">${item.category}</div>
+                    <div class="gallery-title">${item.title}</div>
+                </div>
+                <div class="gallery-actions">
+                    <button type="button" class="btn-view-media" onclick="openLightbox(${item.id})">
+                        Full View
+                    </button>
+                    <button type="button" class="btn-save-media" onclick="downloadGalleryMedia('${item.src}', '${item.title.replace(/'/g, "\\'")}', '${item.type}', this)">
+                        ⬇ Save ${item.type === 'video' ? 'Video' : 'Photo'}
+                    </button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
 
             const container = document.getElementById('galleryContainer');
             const filtered = currentGalleryFilter === 'All'
