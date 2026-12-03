@@ -1334,15 +1334,22 @@
                 <div class="quote-author" id="quoteAuthor">— Mahatma Gandhi (India)</div>
             </div>
 
-            <!-- DYNAMIC HOME HIGHLIGHTS -->
-            <div class="panel">
-                <div class="section-title">
-                    <div class="section-title-left">Core Vision &amp; Academic Mission</div>
-                </div>
-                <div class="grid-3" id="homeHighlightsGrid"></div>
-            </div>
-        </div>
+			<!-- DYNAMIC HOME HIGHLIGHTS -->
+			    <div class="panel">
+			        <div class="section-title">
+			            <div class="section-title-left">Core Vision &amp; Academic Mission</div>
+			        </div>
+			        <div class="grid-3" id="homeHighlightsGrid"></div>
+			    </div>
 
+			    <!-- LATEST NOTICES ON HOME -->
+			    <div class="panel">
+			        <div class="section-title">
+			            <div class="section-title-left">Latest Notices</div>
+			        </div>
+			        <div class="notice-grid" id="homeLatestNotices"></div>
+			    </div>
+			</div>
         <!-- ==================== 2. ABOUT US VIEW ==================== -->
         <div id="view-about" class="page-view">
             <div class="panel">
@@ -1737,6 +1744,7 @@
         <div id="lightboxCaption" class="lightbox-caption"></div>
     </div>
 
+		<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         /* =========================================================================
            SAFE ESCAPING & MEDIA HELPERS
@@ -2038,11 +2046,65 @@
         } catch (e) {
             initialStored = null;
         }
-        let siteState = mergeWithDefaults(initialStored);
-        let isSuperAdmin = false;
-        let currentNoticeFilter = 'All';
-        let currentGalleryFilter = 'All';
+		let siteState = mergeWithDefaults(initialStored);
+		let isSuperAdmin = false;
+		let currentNoticeFilter = 'All';
+		let currentGalleryFilter = 'All';
 
+		const SUPABASE_URL = "https://eqhtzcsmqrrjsbrqfxuz.supabase.co";
+		const SUPABASE_KEY = "sb_publishable_Ur_UJ0jwJfODBkpjhxwpqg_Vwub8aUh";
+		const sbClient = (window.supabase && SUPABASE_URL.startsWith('https://'))
+		    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+		    : null;
+
+		async function fetchNoticesFromSupabase() {
+		    if (!sbClient) return;
+		    const { data, error } = await sbClient
+		        .from('notices')
+		        .select('*')
+		        .eq('status', 'published')
+		        .order('published_at', { ascending: false, nullsFirst: false })
+		        .order('created_at', { ascending: false });
+
+		    if (error) {
+		        console.error('Supabase notice fetch error:', error);
+		        return;
+		    }
+
+		    siteState.notices = (data || []).map(row => ({
+		        id: row.id,
+		        title: row.title,
+		        category: row.category || 'General',
+		        description: row.description || '',
+		        eventDate: row.notice_date || '',
+		        pubDate: (row.published_at || row.created_at || '').slice(0, 10),
+		        regLink: '',
+		        important: Boolean(row.is_important),
+		        published: row.status === 'published'
+		    }));
+
+		    renderNoticeBoard();
+		    renderHomeLatestNotices();
+		}
+
+		function renderHomeLatestNotices() {
+		    const homeContainer = document.getElementById('homeLatestNotices');
+		    if (!homeContainer) return;
+		    const latest = (siteState.notices || []).filter(n => n.published).slice(0, 3);
+		    homeContainer.innerHTML = latest.length
+		        ? latest.map(buildNoticeCardHtml).join('')
+		        : '<p style="color:var(--text-muted);">No published notices available.</p>';
+		}
+
+		if (sbClient) {
+		    sbClient
+		        .channel('public-notices-sync')
+		        .on('postgres_changes', { event: '*', schema: 'public', table: 'notices' }, () => {
+		            fetchNoticesFromSupabase();
+		        })
+		        .subscribe();
+		}
+		
         async function persistSiteState() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(siteState));
