@@ -2211,146 +2211,157 @@
 		    }
 		}
 
-        /* =========================================================================
-           2. NAVIGATION (WITH BROWSER BACK/FORWARD) & SUPER ADMIN AUTH
-           ========================================================================= */
-        function closeMobileMenu() {
-            document.getElementById('sidebar').classList.remove('open');
-            document.getElementById('sidebarBackdrop').classList.remove('open');
-            const menuBtn = document.getElementById('mobileMenuBtn');
-            if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-        }
+		/* =========================================================================
+		   2. NAVIGATION (WITH BROWSER BACK/FORWARD) & SUPER ADMIN AUTH
+		   ========================================================================= */
+		function setMobileMenuState(open) {
+		    const sidebar = document.getElementById('sidebar');
+		    const backdrop = document.getElementById('sidebarBackdrop');
+		    const menuBtn = document.getElementById('mobileMenuBtn');
+		    const isMobile = window.matchMedia('(max-width: 900px)').matches;
+		    const nextOpen = Boolean(open && isMobile);
 
-        function setActiveViewDom(viewId) {
-            document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active-view'));
-            const target = document.getElementById('view-' + viewId);
-            if (target) target.classList.add('active-view');
+		    if (sidebar) sidebar.classList.toggle('open', nextOpen);
+		    if (backdrop) backdrop.classList.toggle('open', nextOpen);
+		    if (menuBtn) menuBtn.setAttribute('aria-expanded', String(nextOpen));
+		    document.body.style.overflow = nextOpen ? 'hidden' : '';
+		}
 
-            document.querySelectorAll('#dynamicNavLinks button').forEach(btn => {
-                const isCurrent = btn.getAttribute('data-target') === viewId;
-                btn.classList.toggle('active', isCurrent);
-                if (isCurrent) btn.setAttribute('aria-current', 'page');
-                else btn.removeAttribute('aria-current');
-            });
+		function toggleMobileMenu() {
+		    const isCurrentlyOpen = document.getElementById('sidebar')?.classList.contains('open');
+		    setMobileMenuState(!isCurrentlyOpen);
+		}
 
-            closeMobileMenu();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+		function closeMobileMenu() {
+		    setMobileMenuState(false);
+		}
 
-        function renderSidebarNav() {
-            const navContainer = document.getElementById('dynamicNavLinks');
-            const activeViewEl = document.querySelector('.page-view.active-view');
-            const activeTarget = activeViewEl ? activeViewEl.id.replace('view-', '') : 'home';
+		window.addEventListener('resize', () => {
+		    if (!window.matchMedia('(max-width: 900px)').matches) {
+		        closeMobileMenu();
+		    }
+		});
 
-            navContainer.innerHTML = '';
-            siteState.navItems.forEach(item => {
-                if (!item.visible && !isSuperAdmin) return;
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.setAttribute('data-target', item.id);
-                btn.textContent = item.label + (!item.visible ? ' (Hidden)' : '');
-                if (item.id === activeTarget) {
-                    btn.classList.add('active');
-                    btn.setAttribute('aria-current', 'page');
-                }
-                btn.onclick = () => navigateTo(item.id);
-                navContainer.appendChild(btn);
-            });
+		function setActiveViewDom(viewId) {
+		    document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active-view'));
+		    const target = document.getElementById('view-' + viewId);
+		    if (target) target.classList.add('active-view');
 
-            if (isSuperAdmin) {
-                const adminBtn = document.createElement('button');
-                adminBtn.type = 'button';
-                adminBtn.setAttribute('data-target', 'admin');
-                adminBtn.className = 'admin-nav-btn' + (activeTarget === 'admin' ? ' active' : '');
-                if (activeTarget === 'admin') adminBtn.setAttribute('aria-current', 'page');
-                adminBtn.textContent = '🛡️ Admin Dashboard';
-                adminBtn.onclick = () => navigateTo('admin');
-                navContainer.appendChild(adminBtn);
-            }
-        }
+		    document.querySelectorAll('#dynamicNavLinks button').forEach(btn => {
+		        const isCurrent = btn.getAttribute('data-target') === viewId;
+		        btn.classList.toggle('active', isCurrent);
+		        if (isCurrent) btn.setAttribute('aria-current', 'page');
+		        else btn.removeAttribute('aria-current');
+		    });
 
-        function navigateTo(viewId, pushHistory = true) {
-            if (!VALID_VIEWS.includes(viewId)) viewId = 'home';
-            if (viewId === 'admin' && !isSuperAdmin) {
-                alert('Super Admin authentication required.');
-                return;
-            }
-            setActiveViewDom(viewId);
-            if (pushHistory && window.location.hash !== '#' + viewId) {
-                try {
-                    history.pushState({ viewId }, '', '#' + viewId);
-                } catch (e) {
-                    window.location.hash = viewId;
-                }
-            }
-        }
+		    closeMobileMenu();
+		    window.scrollTo({ top: 0, behavior: 'smooth' });
+		}
 
-        window.addEventListener('popstate', (event) => {
-            const stateView = event.state && event.state.viewId;
-            const hashView = (window.location.hash || '').replace('#', '');
-            const targetView = stateView || hashView || 'home';
-            if (targetView === 'admin' && !isSuperAdmin) {
-                setActiveViewDom('home');
-                return;
-            }
-            setActiveViewDom(targetView);
-        });
+		function renderSidebarNav() {
+		    const navContainer = document.getElementById('dynamicNavLinks');
+		    const activeViewEl = document.querySelector('.page-view.active-view');
+		    const activeTarget = activeViewEl ? activeViewEl.id.replace('view-', '') : 'home';
 
-        document.addEventListener('keydown', (e) => {
-            const modalOpen = document.getElementById('lightboxModal').classList.contains('open');
-            if (e.key === 'Escape') {
-                closeLightbox();
-                closeMobileMenu();
-            } else if (modalOpen && e.key === 'ArrowLeft') {
-                stepLightbox(-1);
-            } else if (modalOpen && e.key === 'ArrowRight') {
-                stepLightbox(1);
-            }
-        });
+		    navContainer.innerHTML = '';
+		    siteState.navItems.forEach(item => {
+		        if (!item.visible && !isSuperAdmin) return;
+		        const btn = document.createElement('button');
+		        btn.type = 'button';
+		        btn.setAttribute('data-target', item.id);
+		        btn.textContent = item.label + (!item.visible ? ' (Hidden)' : '');
+		        if (item.id === activeTarget) {
+		            btn.classList.add('active');
+		            btn.setAttribute('aria-current', 'page');
+		        }
+		        btn.onclick = () => navigateTo(item.id);
+		        navContainer.appendChild(btn);
+		    });
 
-        function toggleMobileMenu() {
-            const sidebar = document.getElementById('sidebar');
-            const backdrop = document.getElementById('sidebarBackdrop');
-            const menuBtn = document.getElementById('mobileMenuBtn');
-            const willOpen = !sidebar.classList.contains('open');
-            sidebar.classList.toggle('open', willOpen);
-            backdrop.classList.toggle('open', willOpen);
-            if (menuBtn) menuBtn.setAttribute('aria-expanded', String(willOpen));
-        }
+		    if (isSuperAdmin) {
+		        const adminBtn = document.createElement('button');
+		        adminBtn.type = 'button';
+		        adminBtn.setAttribute('data-target', 'admin');
+		        adminBtn.className = 'admin-nav-btn' + (activeTarget === 'admin' ? ' active' : '');
+		        if (activeTarget === 'admin') adminBtn.setAttribute('aria-current', 'page');
+		        adminBtn.textContent = '🛡️ Admin Dashboard';
+		        adminBtn.onclick = () => navigateTo('admin');
+		        navContainer.appendChild(adminBtn);
+		    }
+		}
 
-        function toggleSuperAdmin() {
-            const btn = document.getElementById('adminToggleBtn');
-            if (!isSuperAdmin) {
-                const pin = prompt('Enter Super Admin PIN:');
-                if (pin === siteState.adminPin) {
-                    isSuperAdmin = true;
-                    btn.textContent = '🔓 Super Admin Active (Logout)';
-                    btn.classList.add('unlocked');
-                    renderSidebarNav();
-                    populateAdminForms();
-                    navigateTo('admin');
-                } else if (pin !== null) {
-                    alert('Invalid Super Admin PIN.');
-                }
-            } else {
-                isSuperAdmin = false;
-                btn.textContent = '🔒 Super Admin Login';
-                btn.classList.remove('unlocked');
-                renderSidebarNav();
-                navigateTo('home');
-            }
-        }
+		function navigateTo(viewId, pushHistory = true) {
+		    if (!VALID_VIEWS.includes(viewId)) viewId = 'home';
+		    if (viewId === 'admin' && !isSuperAdmin) {
+		        alert('Super Admin authentication required.');
+		        return;
+		    }
+		    setActiveViewDom(viewId);
+		    if (pushHistory && window.location.hash !== '#' + viewId) {
+		        try {
+		            history.pushState({ viewId }, '', '#' + viewId);
+		        } catch (e) {
+		            window.location.hash = viewId;
+		        }
+		    }
+		}
 
-        function switchAdminTab(tabKey, btnEl) {
-            document.querySelectorAll('.admin-tab-btn').forEach(b => {
-                b.classList.remove('active');
-                b.setAttribute('aria-selected', 'false');
-            });
-            btnEl.classList.add('active');
-            btnEl.setAttribute('aria-selected', 'true');
-            document.querySelectorAll('.admin-subpanel').forEach(p => p.classList.remove('active'));
-            document.getElementById('admin-tab-' + tabKey).classList.add('active');
-        }
+		window.addEventListener('popstate', (event) => {
+		    const stateView = event.state && event.state.viewId;
+		    const hashView = (window.location.hash || '').replace('#', '');
+		    const targetView = stateView || hashView || 'home';
+		    if (targetView === 'admin' && !isSuperAdmin) {
+		        setActiveViewDom('home');
+		        return;
+		    }
+		    setActiveViewDom(targetView);
+		});
+
+		document.addEventListener('keydown', (e) => {
+		    const modalOpen = document.getElementById('lightboxModal').classList.contains('open');
+		    if (e.key === 'Escape') {
+		        closeLightbox();
+		        closeMobileMenu();
+		    } else if (modalOpen && e.key === 'ArrowLeft') {
+		        stepLightbox(-1);
+		    } else if (modalOpen && e.key === 'ArrowRight') {
+		        stepLightbox(1);
+		    }
+		});
+
+		function toggleSuperAdmin() {
+		    const btn = document.getElementById('adminToggleBtn');
+		    if (!isSuperAdmin) {
+		        const pin = prompt('Enter Super Admin PIN:');
+		        if (pin === siteState.adminPin) {
+		            isSuperAdmin = true;
+		            btn.textContent = '🔓 Super Admin Active (Logout)';
+		            btn.classList.add('unlocked');
+		            renderSidebarNav();
+		            populateAdminForms();
+		            navigateTo('admin');
+		        } else if (pin !== null) {
+		            alert('Invalid Super Admin PIN.');
+		        }
+		    } else {
+		        isSuperAdmin = false;
+		        btn.textContent = '🔒 Super Admin Login';
+		        btn.classList.remove('unlocked');
+		        renderSidebarNav();
+		        navigateTo('home');
+		    }
+		}
+
+		function switchAdminTab(tabKey, btnEl) {
+		    document.querySelectorAll('.admin-tab-btn').forEach(b => {
+		        b.classList.remove('active');
+		        b.setAttribute('aria-selected', 'false');
+		    });
+		    btnEl.classList.add('active');
+		    btnEl.setAttribute('aria-selected', 'true');
+		    document.querySelectorAll('.admin-subpanel').forEach(p => p.classList.remove('active'));
+		    document.getElementById('admin-tab-' + tabKey).classList.add('active');
+		}
 
         /* =========================================================================
            3. PROFILE, HERO, ABOUT, SOLUTIONS & CONTACT RENDERING
