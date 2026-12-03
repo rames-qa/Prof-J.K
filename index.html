@@ -1299,6 +1299,9 @@
 		.footer-divider {
 		    color: #94a3b8;
 		}
+		    </style>
+		</head>
+		<body>
     </style>
 </head>
 <body>
@@ -1766,17 +1769,17 @@
                 </div>
             </div>
         </div>	
-		<footer class="site-bottom-footer">
-		    <span>© 2026 Ramesh Kumar K | Software Automation Developer</span>
+		<footer class="site-bottom-footer">	
+			<span>© 2026 Ramesh Kumar K. All Rights Reserved. | Website Designed, Developed & Maintained</span>
 		    <span class="footer-divider">•</span>
 		    <a href="tel:+919632758871">
 		        📞 +91 9632758871
 		    </a>
-        <span class="footer-divider">•</span>
-        <a href="mailto:rameshkumar93.68@gmail.com">
-            ✉️ rameshkumar93.68@gmail.com
-        </a>
-    </footer>
+		    <span class="footer-divider">•</span>
+		    <a href="mailto:rameshkumar93.68@gmail.com">
+		        ✉️ rameshkumar93.68@gmail.com
+		    </a>
+		</footer>
     </main>
 
     <!-- FULL-SCREEN HIGH-CLARITY LIGHTBOX MODAL -->
@@ -1790,7 +1793,7 @@
         <div id="lightboxCaption" class="lightbox-caption"></div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+		<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         /* =========================================================================
            SAFE ESCAPING & MEDIA HELPERS
@@ -1806,12 +1809,10 @@
 
         function escapeJsSingle(str) {
             return String(str ?? '')
-                .replace(/\/g, '\\')
-                .replace(/'/g, "\'")
-                .replace(/
-/g, '\n')
-                .replace(/
-/g, '');
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/\n/g, '\\n')
+                .replace(/\r/g, '');
         }
 
         function isSafeUrl(url) {
@@ -1991,9 +1992,9 @@
                     { id: 11, title: 'Pre-Placement Mock Interviews', body: 'Conducting technical mock interviews that evaluate fundamental engineering reasoning and real-world problem-solving ability.' }
                 ],
                 testimonials: [
-                    { id: 12, title: 'Dean of Engineering — Autonomous University, Bengaluru', body: '"Prof. KJ's 'Learn by Doing' lab reorientation transformed how our students approach final-year capstone projects. Core placement conversions rose significantly after his pre-placement mock interview clinics."' },
+                    { id: 12, title: 'Dean of Engineering — Autonomous University, Bengaluru', body: '"Prof. KJ\'s \'Learn by Doing\' lab reorientation transformed how our students approach final-year capstone projects. Core placement conversions rose significantly after his pre-placement mock interview clinics."' },
                     { id: 13, title: 'Head of ECE Department — Private University, Chennai', body: '"His Faculty Development Program on Systems Approach to Solutions Engineering gave our faculty a clear roadmap to connect textbook electronics with modern IIoT and Cyber-Physical Systems."' },
-                    { id: 14, title: 'Final Year B.Tech Scholar — Core Embedded Systems', body: '"Under Prof. Jayaraman's mentorship, I learned how to partition a complex problem, simulate it, and defend my design in core R&D interviews. His ISRO and DRDO insights are inspiring."' },
+                    { id: 14, title: 'Final Year B.Tech Scholar — Core Embedded Systems', body: '"Under Prof. Jayaraman\'s mentorship, I learned how to partition a complex problem, simulate it, and defend my design in core R&D interviews. His ISRO and DRDO insights are inspiring."' },
                     { id: 15, title: 'R&D Engineering Manager — Industrial Automation', body: '"Graduates mentored by Prof. KJ stand out because they think like systems engineers from day one rather than memorizing formulas."' }
                 ],
                 jobs: [
@@ -2105,160 +2106,92 @@
 		    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
 		    : null;
 
-		
-        let isFetchingNotices = false;
-        let pendingNoticeRefetch = false;
+		let isFetchingNotices = false;
+		let pendingNoticeRefetch = false;
 
-        async function fetchNoticesFromSupabase() {
-            if (!sbClient) return;
-            if (isFetchingNotices) {
-                pendingNoticeRefetch = true;
-                return;
-            }
+		async function fetchNoticesFromSupabase() {
+		    if (!sbClient) return;
+		    if (isFetchingNotices) {
+		        pendingNoticeRefetch = true;
+		        return;
+		    }
 
-            isFetchingNotices = true;
-            try {
-                const { data, error } = await sbClient
-                    .from('notices')
-                    .select('*')
-                    .order('published_at', { ascending: false, nullsFirst: false })
-                    .order('created_at', { ascending: false });
+		    isFetchingNotices = true;
+		    try {
+		        const { data, error } = await sbClient
+		            .from('notices')
+		            .select('*')
+		            .eq('status', 'published')
+		            .order('published_at', { ascending: false, nullsFirst: false })
+		            .order('created_at', { ascending: false });
 
-                if (error) {
-                    console.error('Supabase notice fetch error:', error);
-                    return;
-                }
+		        if (error) {
+		            console.error('Supabase notice fetch error:', error);
+		            return;
+		        }
 
-                if (Array.isArray(data) && data.length > 0) {
-                    siteState.notices = data.map(row => ({
-                        id: row.id,
-                        title: row.title,
-                        category: row.category || 'General',
-                        description: row.description || '',
-                        eventDate: row.notice_date || '',
-                        pubDate: (row.published_at || row.created_at || '').slice(0, 10),
-                        regLink: row.reg_link || row.registration_link || '',
-                        important: Boolean(row.is_important),
-                        published: row.status === 'published'
-                    }));
-                    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(siteState)); } catch (e) {}
-                }
+		        siteState.notices = (data || []).map(row => ({
+		            id: row.id,
+		            title: row.title,
+		            category: row.category || 'General',
+		            description: row.description || '',
+		            eventDate: row.notice_date || '',
+		            pubDate: (row.published_at || row.created_at || '').slice(0, 10),
+		            regLink: row.reg_link || row.registration_link || '',
+		            important: Boolean(row.is_important),
+		            published: row.status === 'published'
+		        }));
 
-                renderNoticeBoard();
-                renderHomeLatestNotices();
-                if (isSuperAdmin) renderAdminNoticesTable();
-            } finally {
-                isFetchingNotices = false;
-                if (pendingNoticeRefetch) {
-                    pendingNoticeRefetch = false;
-                    fetchNoticesFromSupabase();
-                }
-            }
-        }
+		        renderNoticeBoard();
+		        renderHomeLatestNotices();
+		    } finally {
+		        isFetchingNotices = false;
+		        if (pendingNoticeRefetch) {
+		            pendingNoticeRefetch = false;
+		            fetchNoticesFromSupabase();
+		        }
+		    }
+		}
 
-        async function upsertNoticeToSupabase(noticeObj, isNew = false) {
-            if (!sbClient) return;
-            const payload = {
-                title: noticeObj.title,
-                category: noticeObj.category,
-                description: noticeObj.description,
-                notice_date: noticeObj.eventDate || null,
-                published_at: noticeObj.pubDate ? new Date(noticeObj.pubDate + 'T00:00:00Z').toISOString() : new Date().toISOString(),
-                reg_link: noticeObj.regLink || '',
-                is_important: Boolean(noticeObj.important),
-                status: noticeObj.published ? 'published' : 'hidden'
-            };
-            if (isNew) {
-                const { data, error } = await sbClient.from('notices').insert([payload]).select();
-                if (!error && data && data[0]) noticeObj.id = data[0].id;
-            } else {
-                const { error } = await sbClient.from('notices').update(payload).eq('id', noticeObj.id);
-                if (error) await sbClient.from('notices').upsert([{ id: noticeObj.id, ...payload }]);
-            }
-            await fetchNoticesFromSupabase();
-        }
+		function renderHomeLatestNotices() {
+		    const homeContainer = document.getElementById('homeLatestNotices');
+		    if (!homeContainer) return;
+		    const latest = (siteState.notices || []).filter(n => n.published).slice(0, 3);
+		    homeContainer.innerHTML = latest.length
+		        ? latest.map(buildNoticeCardHtml).join('')
+		        : '<p style="color:var(--text-muted);">No published notices available.</p>';
+		}
 
-        async function deleteNoticeFromSupabase(id) {
-            if (!sbClient) return;
-            await sbClient.from('notices').delete().eq('id', id);
-            await fetchNoticesFromSupabase();
-        }
+		if (sbClient) {
+		    sbClient
+		        .channel('public-notices-sync')
+		        .on('postgres_changes', { event: '*', schema: 'public', table: 'notices' }, () => {
+		            fetchNoticesFromSupabase();
+		        })
+		        .subscribe();
+		}
 
-        async function fetchSiteStateFromSupabase() {
-            if (!sbClient) return;
-            try {
-                const { data, error } = await sbClient
-                    .from('site_state')
-                    .select('payload')
-                    .eq('id', 1)
-                    .maybeSingle();
-                if (!error && data && data.payload) {
-                    const currentNotices = siteState.notices;
-                    siteState = mergeWithDefaults(data.payload);
-                    if (currentNotices && currentNotices.length) siteState.notices = currentNotices;
-                    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(siteState)); } catch (e) {}
-                    renderAllDynamicViews();
-                    if (isSuperAdmin) populateAdminForms();
-                }
-            } catch (e) {}
-        }
+		async function persistSiteState() {
+		    try {
+		        localStorage.setItem(STORAGE_KEY, JSON.stringify(siteState));
+		    } catch (e) {
+		        console.warn('Local storage quota/access issue:', e);
+		    }
+		    if (siteState.backendUrl && isSafeUrl(siteState.backendUrl)) {
+		        try {
+		            await fetch(siteState.backendUrl, {
+		                method: 'PUT',
+		                headers: { 'Content-Type': 'application/json' },
+		                body: JSON.stringify(siteState)
+		            });
+		        } catch (e) {
+		            console.warn('Cloud backend sync skipped/offline:', e);
+		        }
+		    }
+		    renderAllDynamicViews();
+		}
 
-        function renderHomeLatestNotices() {
-            const homeContainer = document.getElementById('homeLatestNotices');
-            if (!homeContainer) return;
-            const latest = (siteState.notices || []).filter(n => n.published).slice(0, 3);
-            homeContainer.innerHTML = latest.length
-                ? latest.map(buildNoticeCardHtml).join('')
-                : '<p style="color:var(--text-muted);">No published notices available.</p>';
-        }
-
-        if (sbClient) {
-            sbClient
-                .channel('public-notices-sync')
-                .on('postgres_changes', { event: '*', schema: 'public', table: 'notices' }, () => {
-                    fetchNoticesFromSupabase();
-                })
-                .on('postgres_changes', { event: '*', schema: 'public', table: 'site_state' }, () => {
-                    fetchSiteStateFromSupabase();
-                })
-                .subscribe();
-        }
-
-        document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'visible') {
-                fetchSiteStateFromSupabase();
-                fetchNoticesFromSupabase();
-            }
-        });
-
-        async function persistSiteState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(siteState));
-            } catch (e) {
-                console.warn('Local storage quota/access issue:', e);
-            }
-            if (sbClient) {
-                try {
-                    await sbClient
-                        .from('site_state')
-                        .upsert([{ id: 1, payload: siteState, updated_at: new Date().toISOString() }]);
-                } catch (e) {}
-            }
-            if (siteState.backendUrl && isSafeUrl(siteState.backendUrl)) {
-                try {
-                    await fetch(siteState.backendUrl, {
-                        method: 'PUT',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(siteState)
-                    });
-                } catch (e) {
-                    console.warn('Cloud backend sync skipped/offline:', e);
-                }
-            }
-            renderAllDynamicViews();
-        }
-
-        async function loadFromCloudIfConfigured() {
+		async function loadFromCloudIfConfigured() {
 		    if (siteState.backendUrl && isSafeUrl(siteState.backendUrl)) {
 		        try {
 		            const res = await fetch(siteState.backendUrl);
@@ -2848,11 +2781,8 @@
                 });
             }
 
-            const savedRef = editId ? siteState.notices.find(n => String(n.id) === String(editId)) : siteState.notices[0];
-            const wasNew = !editId;
             resetNoticeForm();
             persistSiteState();
-            if (savedRef) upsertNoticeToSupabase(savedRef, wasNew);
             renderAdminNoticesTable();
             alert('Notice saved and updated on the Notice Board!');
         }
@@ -2878,7 +2808,6 @@
             if (n) {
                 n.published = !n.published;
                 persistSiteState();
-                upsertNoticeToSupabase(n, false);
                 renderAdminNoticesTable();
             }
         }
@@ -2887,7 +2816,6 @@
             if (confirm('Permanently delete this notice?')) {
                 siteState.notices = siteState.notices.filter(n => n.id !== id);
                 persistSiteState();
-                deleteNoticeFromSupabase(id);
                 renderAdminNoticesTable();
             }
         }
@@ -3264,7 +3192,7 @@
     { text: "The analytical engine has no pretensions to originate anything; it can do whatever we know how to order it to perform.", author: "Ada Lovelace (United Kingdom)", subjectKey: "adaLovelace" },
     { text: "Crossing disciplines—from physics to biology—reveals the sharpest truths of nature.", author: "Dr. Venkatraman Ramakrishnan (India / UK)", subjectKey: "venkiRamakrishnan" },
     { text: "Precision and patience turn experimental observation into lasting discovery.", author: "Dr. Har Gobind Khorana (India / USA)", subjectKey: "khorana" },
-	
+
     // ==================== EDUCATION, KNOWLEDGE & LEARNING (73 - 86) ====================
     { text: "Education is the most powerful weapon which you can use to change the world.", author: "Nelson Mandela (South Africa)", subjectKey: "nelsonMandela" },
     { text: "An investment in knowledge pays the best interest.", author: "Benjamin Franklin (USA)" },
@@ -3332,7 +3260,6 @@
 		       renderAllDynamicViews();
 		       (async () => {
 		           await loadFromCloudIfConfigured();
-           await fetchSiteStateFromSupabase();
 		           await fetchNoticesFromSupabase();
 		       })();
 		       fetchPhilosopherQuote();
