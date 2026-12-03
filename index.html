@@ -1225,81 +1225,80 @@
             text-align: center;
             max-width: 780px;
         }
+		/* ================= RESPONSIVE BREAKPOINTS ================= */
+		@media (max-width: 900px) {
+		    .mobile-topbar {
+		        display: flex;
+		    }
 
-        /* ================= RESPONSIVE BREAKPOINTS ================= */
-        @media (max-width: 900px) {
-            .mobile-topbar {
-                display: flex;
-            }
+		    .sidebar {
+		        transform: translateX(-100%);
+		        top: 62px;
+		        height: calc(100vh - 62px);
+		    }
 
-            .sidebar {
-                transform: translateX(-100%);
-                top: 62px;
-                height: calc(100vh - 62px);
-            }
+		    .sidebar.open {
+		        transform: translateX(0);
+		    }
 
-            .sidebar.open {
-                transform: translateX(0);
-            }
+		    .main-content {
+		        margin-left: 0;
+		        width: 100%;
+		        padding: 84px 20px 36px;
+		    }
 
-            .main-content {
-                margin-left: 0;
-                width: 100%;
-                padding: 84px 20px 36px;
-            }
+		    .hero-actions {
+		        grid-template-columns: repeat(2, 1fr);
+		    }
 
-            .hero-actions {
-                grid-template-columns: repeat(2, 1fr);
-            }
+		    #contact .grid-3,
+		    .contact-grid {
+		        grid-template-columns: 1fr;
+		    }
+		}
 
-            #contact .grid-3,
-            .contact-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero-actions {
-                grid-template-columns: 1fr;
-            }
-        }
 		@media (max-width: 480px) {
-		            .hero-actions {
-		                grid-template-columns: 1fr;
-		            }
-		        }
-				.site-bottom-footer {
-				    max-width: 1220px;
-				    margin: 28px auto 0;
-				    padding: 16px 22px;
-				    background: var(--white);
-				    border: 2px solid var(--primary);
-				    border-radius: 12px;
-				    box-shadow: var(--shadow-md);
-				    display: flex;
-				    flex-wrap: wrap;
-				    align-items: center;
-				    justify-content: center;
-				    gap: 10px;
-				    font-size: 0.88rem;
-				    color: var(--text-dark);
-				    text-align: center;
-				}
+		    .hero-actions {
+		        grid-template-columns: 1fr;
+		    }
 
-				.site-bottom-footer a {
-				    color: var(--primary);
-				    font-weight: 600;
-				    text-decoration: none;
-				}
+		    .notice-grid {
+		        grid-template-columns: 1fr;
+		    }
+		}
 
-				.site-bottom-footer a:hover {
-				    color: var(--accent-hover);
-				    text-decoration: underline;
-				}
+		.site-bottom-footer {
+		    max-width: 1220px;
+		    margin: 28px auto 0;
+		    padding: 16px 22px;
+		    background: var(--white);
+		    border: 2px solid var(--primary);
+		    border-radius: 12px;
+		    box-shadow: var(--shadow-md);
+		    display: flex;
+		    flex-wrap: wrap;
+		    align-items: center;
+		    justify-content: center;
+		    gap: 10px;
+		    font-size: 0.88rem;
+		    color: var(--text-dark);
+		    text-align: center;
+		}
 
-				.footer-divider {
-				    color: #94a3b8;
-				}
+		.site-bottom-footer a {
+		    color: var(--primary);
+		    font-weight: 600;
+		    text-decoration: none;
+		}
+
+		.site-bottom-footer a:hover {
+		    color: var(--accent-hover);
+		    text-decoration: underline;
+		}
+
+		.footer-divider {
+		    color: #94a3b8;
+		}
 		    </style>
 		</head>
 		<body>
@@ -2107,34 +2106,51 @@
 		    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
 		    : null;
 
+		let isFetchingNotices = false;
+		let pendingNoticeRefetch = false;
+
 		async function fetchNoticesFromSupabase() {
 		    if (!sbClient) return;
-		    const { data, error } = await sbClient
-		        .from('notices')
-		        .select('*')
-		        .eq('status', 'published')
-		        .order('published_at', { ascending: false, nullsFirst: false })
-		        .order('created_at', { ascending: false });
-
-		    if (error) {
-		        console.error('Supabase notice fetch error:', error);
+		    if (isFetchingNotices) {
+		        pendingNoticeRefetch = true;
 		        return;
 		    }
 
-		    siteState.notices = (data || []).map(row => ({
-		        id: row.id,
-		        title: row.title,
-		        category: row.category || 'General',
-		        description: row.description || '',
-		        eventDate: row.notice_date || '',
-		        pubDate: (row.published_at || row.created_at || '').slice(0, 10),
-		        regLink: '',
-		        important: Boolean(row.is_important),
-		        published: row.status === 'published'
-		    }));
+		    isFetchingNotices = true;
+		    try {
+		        const { data, error } = await sbClient
+		            .from('notices')
+		            .select('*')
+		            .eq('status', 'published')
+		            .order('published_at', { ascending: false, nullsFirst: false })
+		            .order('created_at', { ascending: false });
 
-		    renderNoticeBoard();
-		    renderHomeLatestNotices();
+		        if (error) {
+		            console.error('Supabase notice fetch error:', error);
+		            return;
+		        }
+
+		        siteState.notices = (data || []).map(row => ({
+		            id: row.id,
+		            title: row.title,
+		            category: row.category || 'General',
+		            description: row.description || '',
+		            eventDate: row.notice_date || '',
+		            pubDate: (row.published_at || row.created_at || '').slice(0, 10),
+		            regLink: row.reg_link || row.registration_link || '',
+		            important: Boolean(row.is_important),
+		            published: row.status === 'published'
+		        }));
+
+		        renderNoticeBoard();
+		        renderHomeLatestNotices();
+		    } finally {
+		        isFetchingNotices = false;
+		        if (pendingNoticeRefetch) {
+		            pendingNoticeRefetch = false;
+		            fetchNoticesFromSupabase();
+		        }
+		    }
 		}
 
 		function renderHomeLatestNotices() {
@@ -2154,46 +2170,46 @@
 		        })
 		        .subscribe();
 		}
-		
-        async function persistSiteState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(siteState));
-            } catch (e) {
-                console.warn('Local storage quota/access issue:', e);
-            }
-            if (siteState.backendUrl && isSafeUrl(siteState.backendUrl)) {
-                try {
-                    await fetch(siteState.backendUrl, {
-                        method: 'PUT',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(siteState)
-                    });
-                } catch (e) {
-                    console.warn('Cloud backend sync skipped/offline:', e);
-                }
-            }
-            renderAllDynamicViews();
-        }
 
-        async function loadFromCloudIfConfigured() {
-            if (siteState.backendUrl && isSafeUrl(siteState.backendUrl)) {
-                try {
-                    const res = await fetch(siteState.backendUrl);
-                    if (res.ok) {
-                        const cloudData = await res.json();
-                        if (cloudData && cloudData.profile) {
-                            siteState = mergeWithDefaults(cloudData);
-                            try {
-                                localStorage.setItem(STORAGE_KEY, JSON.stringify(siteState));
-                            } catch (e) {}
-                            renderAllDynamicViews();
-                        }
-                    }
-                } catch (e) {
-                    console.warn('Using local cached state:', e);
-                }
-            }
-        }
+		async function persistSiteState() {
+		    try {
+		        localStorage.setItem(STORAGE_KEY, JSON.stringify(siteState));
+		    } catch (e) {
+		        console.warn('Local storage quota/access issue:', e);
+		    }
+		    if (siteState.backendUrl && isSafeUrl(siteState.backendUrl)) {
+		        try {
+		            await fetch(siteState.backendUrl, {
+		                method: 'PUT',
+		                headers: { 'Content-Type': 'application/json' },
+		                body: JSON.stringify(siteState)
+		            });
+		        } catch (e) {
+		            console.warn('Cloud backend sync skipped/offline:', e);
+		        }
+		    }
+		    renderAllDynamicViews();
+		}
+
+		async function loadFromCloudIfConfigured() {
+		    if (siteState.backendUrl && isSafeUrl(siteState.backendUrl)) {
+		        try {
+		            const res = await fetch(siteState.backendUrl);
+		            if (res.ok) {
+		                const cloudData = await res.json();
+		                if (cloudData && cloudData.profile) {
+		                    siteState = mergeWithDefaults(cloudData);
+		                    try {
+		                        localStorage.setItem(STORAGE_KEY, JSON.stringify(siteState));
+		                    } catch (e) {}
+		                    renderAllDynamicViews();
+		                }
+		            }
+		        } catch (e) {
+		            console.warn('Using local cached state:', e);
+		        }
+		    }
+		}
 
         /* =========================================================================
            2. NAVIGATION (WITH BROWSER BACK/FORWARD) & SUPER ADMIN AUTH
@@ -3225,25 +3241,29 @@
         /* =========================================================================
            9. INITIALIZE ALL DYNAMIC VIEWS
            ========================================================================= */
-        function renderAllDynamicViews() {
-            renderSidebarNav();
-            renderProfileAndContact();
-            renderNoticeBoard();
-            renderContentBlocks();
-            renderGallery();
-        }
+		   function renderAllDynamicViews() {
+		           renderSidebarNav();
+		           renderProfileAndContact();
+		           renderNoticeBoard();
+		           renderHomeLatestNotices();
+		           renderContentBlocks();
+		           renderGallery();
+		       }
 
-        const initialHash = (window.location.hash || '').replace('#', '');
-        const startView = (VALID_VIEWS.includes(initialHash) && initialHash !== 'admin') ? initialHash : 'home';
-        setActiveViewDom(startView);
-        try {
-            history.replaceState({ viewId: startView }, '', '#' + startView);
-        } catch (e) {}
+		       const initialHash = (window.location.hash || '').replace('#', '');
+		       const startView = (VALID_VIEWS.includes(initialHash) && initialHash !== 'admin') ? initialHash : 'home';
+		       setActiveViewDom(startView);
+		       try {
+		           history.replaceState({ viewId: startView }, '', '#' + startView);
+		       } catch (e) {}
 
-        renderAllDynamicViews();
-        loadFromCloudIfConfigured();
-        fetchPhilosopherQuote();
-        setInterval(fetchPhilosopherQuote, 3600000);
-    </script>
+		       renderAllDynamicViews();
+		       (async () => {
+		           await loadFromCloudIfConfigured();
+		           await fetchNoticesFromSupabase();
+		       })();
+		       fetchPhilosopherQuote();
+		       setInterval(fetchPhilosopherQuote, 3600000);
+		   </script>
 </body>
 </html>
