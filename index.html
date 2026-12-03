@@ -2549,11 +2549,68 @@
             } catch (e) {}
             return '';
         }
+     function getMediaExtension(url, type) {
+    const cleanUrl = url.split('?')[0];
+    const match = cleanUrl.match(/\.(jpg|jpeg|png|webp|gif|mp4)$/i);
+    if (match) return match[0].toLowerCase();
+    return type === 'video' ? '.mp4' : '.jpg';
+}
 
-      function renderGallery() {
+function buildSafeFileName(title, ext) {
+    const baseName = (title || 'gallery_media')
+        .replace(/[^a-z0-9\s-]/gi, '')
+        .trim()
+        .replace(/\s+/g, '_')
+        .substring(0, 60);
+
+    return `${baseName || 'gallery_media'}${ext}`;
+}
+
+function triggerFileDownload(blob, fileName) {
+    const blobUrl = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+}
+
+async function downloadGalleryMedia(url, title, type, btnElement) {
+    const originalHTML = btnElement ? btnElement.innerHTML : '';
+
+    if (btnElement) {
+        btnElement.disabled = true;
+        btnElement.innerHTML = 'Saving...';
+    }
+
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const blob = await response.blob();
+        const ext = getMediaExtension(url, type);
+        const fileName = buildSafeFileName(title, ext);
+
+        triggerFileDownload(blob, fileName);
+    } catch (err) {
+        console.error('Direct download failed, opening file in new tab:', err);
+        window.open(url, '_blank', 'noopener,noreferrer');
+    } finally {
+        if (btnElement) {
+            btnElement.disabled = false;
+            btnElement.innerHTML = originalHTML;
+        }
+    }
+}
+
+function renderGallery() {
     const container = document.getElementById('galleryContainer');
     if (!container) return;
 
+    // Your gallery rendering logic goes here
+}
     const items = activeGalleryCategory === 'All Events'
         ? siteData.gallery
         : siteData.gallery.filter(item => item.category === activeGalleryCategory);
