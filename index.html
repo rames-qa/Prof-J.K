@@ -929,6 +929,8 @@
             border-radius: 14px;
             overflow: hidden;
             position: relative;
+            display: flex;
+            flex-direction: column;
             box-shadow: var(--shadow-sm);
             transition: transform 0.22s ease, box-shadow 0.22s ease;
         }
@@ -944,6 +946,7 @@
             background: var(--primary);
             overflow: hidden;
             cursor: pointer;
+            flex-shrink: 0;
         }
 
         .gallery-card img {
@@ -970,6 +973,11 @@
 
         .gallery-meta {
             padding: 15px 16px;
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
         }
 
         .gallery-cat {
@@ -986,6 +994,61 @@
             color: var(--primary);
             margin-top: 4px;
             line-height: 1.4;
+        }
+
+        .gallery-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .btn-view-media,
+        .btn-save-media {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-view-media {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            color: var(--text-dark);
+        }
+
+        .btn-view-media:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: #f8fafc;
+        }
+
+        .btn-save-media {
+            background: var(--primary);
+            border: 1px solid var(--primary);
+            color: var(--white);
+            margin-left: auto;
+        }
+
+        .btn-save-media:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(15, 41, 66, 0.16);
+        }
+
+        .btn-save-media:disabled {
+            opacity: 0.65;
+            cursor: wait;
+            transform: none;
         }
 
         /* ================= SUPER ADMIN CMS DASHBOARD ================= */
@@ -1201,7 +1264,7 @@
 
         .lightbox-modal img {
             max-width: min(92vw, 980px);
-            max-height: 76vh;
+            max-height: 74vh;
             border-radius: 10px;
             object-fit: contain;
         }
@@ -1304,23 +1367,20 @@
                 <h1 id="heroTitle">Prof. K. Jayaraman (Prof KJ)</h1>
                 <div class="subtitle" id="heroSubtitle">Chief Architect – "Learn by Doing" Practices</div>
                 <p id="heroBio">Academic Evangelist • Former Defense &amp; Space Scientist (ISRO &amp; DRDO) • Systems Engineering Leader with 50+ Years of Experience Transforming Engineering Degree Holders into True Engineers.</p>
-               <div class="hero-actions">
+                <div class="hero-actions">
                     <button type="button" class="btn-primary" onclick="navigateTo('gallery')">🖼️ Photo Gallery</button>
                     <button type="button" class="btn-outline" onclick="navigateTo('notice-board')">📌 Notice Board</button>
                     <button type="button" class="btn-outline" onclick="navigateTo('contact')">📞 Contact</button>
                     <a id="heroWhatsAppLink"
-                    href="https://wa.me/919449050624?text=Hello%20Prof.%20K.%20Jayaraman%2C%20I%20would%20like%20to%20connect%20with%20you."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-whatsapp">
-                    <svg class="wa-icon"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true">
-                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.457 3.473 1.328 4.988L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0 0 19.082 4.92 9.926 9.926 0 0 0 12.031 2zm5.82 14.258c-.246.691-1.43 1.32-1.977 1.402-.508.074-1.152.105-1.859-.117-.43-.137-.98-.32-1.688-.625-2.969-1.281-4.906-4.27-5.055-4.469-.148-.199-1.207-1.605-1.207-3.063 0-1.457.762-2.172 1.031-2.469.27-.297.59-.371.785-.371.195 0 .391.004.563.012.18.008.422-.07.66.504.246.59.836 2.039.91 2.188.074.148.125.32.023.52-.102.199-.152.32-.301.492-.148.172-.312.383-.445.516-.148.148-.305.309-.133.605.172.297.766 1.262 1.645 2.043 1.133 1.008 2.086 1.32 2.383 1.469.297.148.469.125.641-.074.172-.199.738-.859.934-1.156.195-.297.391-.246.66-.148.27.098 1.719.812 2.012.961.297.148.492.223.566.348.074.125.074.719-.172 1.41z"/>
-                   </svg>
-             <span>Chat on WhatsApp</span>
-            </a>
+                       href="https://wa.me/919449050624?text=Hello%20Prof.%20K.%20Jayaraman%2C%20I%20would%20like%20to%20connect%20with%20you."
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-whatsapp">
+                        <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.457 3.473 1.328 4.988L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.454 9.969-9.969A9.93 9.93 0 0 0 19.082 4.92 9.926 9.926 0 0 0 12.031 2zm5.82 14.258c-.246.691-1.43 1.32-1.977 1.402-.508.074-1.152.105-1.859-.117-.43-.137-.98-.32-1.688-.625-2.969-1.281-4.906-4.27-5.055-4.469-.148-.199-1.207-1.605-1.207-3.063 0-1.457.762-2.172 1.031-2.469.27-.297.59-.371.785-.371.195 0 .391.004.563.012.18.008.422-.07.66.504.246.59.836 2.039.91 2.188.074.148.125.32.023.52-.102.199-.152.32-.301.492-.148.172-.312.383-.445.516-.148.148-.305.309-.133.605.172.297.766 1.262 1.645 2.043 1.133 1.008 2.086 1.32 2.383 1.469.297.148.469.125.641-.074.172-.199.738-.859.934-1.156.195-.297.391-.246.66-.148.27.098 1.719.812 2.012.961.297.148.492.223.566.348.074.125.074.719-.172 1.41z"/>
+                        </svg>
+                        <span>Chat on WhatsApp</span>
+                    </a>
                 </div>
             </div>
 
@@ -1433,7 +1493,7 @@
                 <div class="section-title">
                     <div class="section-title-left">Photo Gallery — Honors, Campus Visits &amp; Technical Events</div>
                 </div>
-                <p style="color: var(--text-muted); margin-bottom: 18px;">Click any photograph to view in full-screen high clarity. Super Admins can upload, manage, and delete photos and videos via the Admin Dashboard.</p>
+                <p style="color: var(--text-muted); margin-bottom: 18px;">Click any photograph to view in full-screen high clarity or use Save to download directly to your device. Super Admins can upload, manage, and delete photos and videos via the Admin Dashboard.</p>
 
                 <div class="filter-bar" id="galleryFilterBar"></div>
                 <div class="gallery-grid" id="galleryContainer"></div>
@@ -1636,7 +1696,7 @@
                             <div class="form-group">
                                 <label for="mediaCategory">Category</label>
                                 <select id="mediaCategory">
-                                    <option value="Achievements">Achievements &amp; Honors</option>
+                                    <option value="Achievements & Honors">Achievements &amp; Honors</option>
                                     <option value="Campus Visits">Campus Visits</option>
                                     <option value="Technical Speeches">Technical Speeches</option>
                                     <option value="Seminars">Seminars</option>
@@ -1735,6 +1795,9 @@
             <button type="button" class="btn-outline" id="lightboxNextBtn" onclick="stepLightbox(1)" aria-label="Next photo">Next ›</button>
         </div>
         <div id="lightboxCaption" class="lightbox-caption"></div>
+        <div onclick="event.stopPropagation()">
+            <button type="button" class="btn-save-media" id="lightboxSaveBtn">⬇ Save High-Res</button>
+        </div>
     </div>
 
     <script>
@@ -1954,65 +2017,64 @@
                 ]
             },
             gallery: [
-                 {
-        id: 1,
-        title: 'Felicitation of Prof. K. Jayaraman at KL University',
-        category: 'Awards & Recognitions',
-        type: 'image',
-        src: 'https://raw.githubusercontent.com/rames-qa/Prof-J.K/main/KL%20University%20Honoured.jpeg'
-    },
-    {
-        id: 2,
-        title: 'Academic Excellence & Technical Engagement – Event Highlights',
-        category: 'Technical Sessions',
-        type: 'image',
-        src: 'https://raw.githubusercontent.com/rames-qa/Prof-J.K/main/WhatsApp%20Image%202026-11-23%20at%2012.54.18%20PM%20(1).jpeg'
-    },
-    {
-        id: 3,
-        title: 'Academic Campus Visit & Institutional Interaction',
-        category: 'Institutional Visits',
-        type: 'image',
-        src: 'https://raw.githubusercontent.com/rames-qa/Prof-J.K/main/WhatsApp%20Image%202026-11-23%20at%2012.54.18%20PM.jpeg'
-    },
-    {
-        id: 4,
-        title: 'Knowledge Sharing, Mentorship & Academic Discussions',
-        category: 'Seminars & Mentorship',
-        type: 'image',
-        src: 'https://raw.githubusercontent.com/rames-qa/Prof-J.K/main/WhatsApp%20Image%202026-11-23%20at%2012.54.19%20PM%20(2).jpeg'
-    },
-    {
-        id: 5,
-        title: 'Conference Participation & Institutional Engagement',
-        category: 'Conferences & Events',
-        type: 'image',
-        src: 'https://raw.githubusercontent.com/rames-qa/Prof-J.K/main/WhatsApp%20Image%202026-11-23%20at%2012.54.21%20PM%20(2).jpeg'
-    },
-    {
-        id: 6,
-        title: 'Academic & Technical Interaction with Dr. Alex Zachariah – Sensor Specialist, VIT Vellore',
-        category: 'Academic Collaborations',
-        type: 'image',
-        src: 'https://raw.githubusercontent.com/rames-qa/Prof-J.K/main/In%20VI%20T%20vellore%20with%20Dr.%20Prof%20Alex%20Zachariah%2C%20Sensor%20Specialist%20and%20Expert.jpg'
-    },
-    {
-        id: 7,
-        title: 'Academic Interaction with Prof. Dr. Parthasarathi Mallik at VIT Vellore',
-        category: 'Academic Collaborations',
-        type: 'image',
-        src: 'https://github.com/rames-qa/Prof-J.K/blob/main/In%20VIT%20vellore%20with%20Prof%20Dr.%20Parthasarathi%20Mallik%20ji.png'
-    },
-    {
-        id: 8,
-        title: 'Prof. K. Jayaraman Honoured at ICIICTE 2026 – BGS Institute of Technology, Adichunchanagiri University',
-        category: 'Awards & Conferences',
-        type: 'video',
-        src: 'https://raw.githubusercontent.com/rames-qa/Prof-J.K/main/ICIICTE-2026.mp4'
-    },
-                    
+                {
+                    id: 1,
+                    title: 'Felicitation of Prof. K. Jayaraman at KL University',
+                    category: 'Achievements & Honors',
+                    type: 'image',
+                    src: 'https://raw.githubusercontent.com/rames-qa/Prof-J.K/main/KL%20University%20Honoured.jpeg'
+                },
+                {
+                    id: 2,
+                    title: 'Academic Excellence & Technical Engagement – Event Highlights',
+                    category: 'Technical Speeches',
+                    type: 'image',
+                    src: 'https://raw.githubusercontent.com/rames-qa/Prof-J.K/main/WhatsApp%20Image%202026-11-23%20at%2012.54.18%20PM%20(1).jpeg'
+                },
+                {
+                    id: 3,
+                    title: 'Academic Campus Visit & Institutional Interaction',
+                    category: 'Campus Visits',
+                    type: 'image',
+                    src: 'https://raw.githubusercontent.com/rames-qa/Prof-J.K/main/WhatsApp%20Image%202026-11-23%20at%2012.54.18%20PM.jpeg'
+                },
+                {
+                    id: 4,
+                    title: 'Knowledge Sharing, Mentorship & Academic Discussions',
+                    category: 'Seminars',
+                    type: 'image',
+                    src: 'https://raw.githubusercontent.com/rames-qa/Prof-J.K/main/WhatsApp%20Image%202026-11-23%20at%2012.54.19%20PM%20(2).jpeg'
+                },
+                {
+                    id: 5,
+                    title: 'Conference Participation & Institutional Engagement',
+                    category: 'Conferences',
+                    type: 'image',
+                    src: 'https://raw.githubusercontent.com/rames-qa/Prof-J.K/main/WhatsApp%20Image%202026-11-23%20at%2012.54.21%20PM%20(2).jpeg'
+                },
+                {
+                    id: 6,
+                    title: 'Academic & Technical Interaction with Dr. Alex Zachariah – Sensor Specialist, VIT Vellore',
+                    category: 'Campus Visits',
+                    type: 'image',
+                    src: 'https://raw.githubusercontent.com/rames-qa/Prof-J.K/main/In%20VI%20T%20vellore%20with%20Dr.%20Prof%20Alex%20Zachariah%2C%20Sensor%20Specialist%20and%20Expert.jpg'
+                },
+                {
+                    id: 7,
+                    title: 'Academic Interaction with Prof. Dr. Parthasarathi Mallik at VIT Vellore',
+                    category: 'Campus Visits',
+                    type: 'image',
+                    src: 'https://raw.githubusercontent.com/rames-qa/Prof-J.K/main/In%20VIT%20vellore%20with%20Prof%20Dr.%20Parthasarathi%20Mallik%20ji.png'
+                },
+                {
+                    id: 8,
+                    title: 'Prof. K. Jayaraman Honoured at ICIICTE 2026 – BGS Institute of Technology, Adichunchanagiri University',
+                    category: 'Conferences',
+                    type: 'video',
+                    src: 'https://raw.githubusercontent.com/rames-qa/Prof-J.K/main/ICIICTE-2026.mp4'
+                }
             ]
-       };
+        };
 
         function mergeWithDefaults(raw) {
             const base = JSON.parse(JSON.stringify(defaultSiteState));
@@ -2041,7 +2103,7 @@
         let siteState = mergeWithDefaults(initialStored);
         let isSuperAdmin = false;
         let currentNoticeFilter = 'All';
-        let currentGalleryFilter = 'All';
+        let activeGalleryCategory = 'All Events';
 
         async function persistSiteState() {
             try {
@@ -2249,14 +2311,15 @@
             const sideCall = document.getElementById('sidebarCallLink');
             sideCall.href = 'tel:' + cleanTel;
             sideCall.textContent = '📞 Call: ' + p.phone;
-            
-           const cleanWaNumber = (p.phone || '').replace(/\D/g, '');
-           const heroWhatsApp = document.getElementById('heroWhatsAppLink');
-          if (heroWhatsApp && cleanWaNumber) {
-          const cleanName = (p.name || 'Prof. K. Jayaraman').replace(/\s*\([^)]*\)/g, '').trim() || 'Prof. K. Jayaraman';
-          const greetingText = encodeURIComponent(`Hello ${cleanName} , I would like to connect with you.`);
-          heroWhatsApp.href = `https://wa.me/${cleanWaNumber}?text=${greetingText}`;
-         }
+
+            const cleanWaNumber = (p.phone || '').replace(/\D/g, '');
+            const heroWhatsApp = document.getElementById('heroWhatsAppLink');
+            if (heroWhatsApp && cleanWaNumber) {
+                const cleanName = (p.name || 'Prof. K. Jayaraman').replace(/\s*\([^)]*\)/g, '').trim() || 'Prof. K. Jayaraman';
+                const greetingText = encodeURIComponent(`Hello ${cleanName} , I would like to connect with you.`);
+                heroWhatsApp.href = `https://wa.me/${cleanWaNumber}?text=${greetingText}`;
+            }
+
             document.getElementById('heroTitle').textContent = p.name;
             document.getElementById('heroSubtitle').textContent = p.subtitle;
             document.getElementById('heroBio').textContent = p.bio;
@@ -2438,11 +2501,11 @@
         }
 
         /* =========================================================================
-           6. PHOTO GALLERY RENDERING + LIGHTBOX
+           6. PHOTO GALLERY RENDERING, SAVE MEDIA + LIGHTBOX
            ========================================================================= */
         const galleryCategories = [
-            'All',
-            'Achievements',
+            'All Events',
+            'Achievements & Honors',
             'Campus Visits',
             'Technical Speeches',
             'Seminars',
@@ -2487,20 +2550,90 @@
             return '';
         }
 
-        function renderGallery() {
+        function getMediaExtension(url, type) {
+            const cleanUrl = url.split('?')[0];
+            const match = cleanUrl.match(/\.(jpg|jpeg|png|webp|gif|mp4)$/i);
+            if (match) return match[0].toLowerCase();
+            return type === 'video' ? '.mp4' : '.jpg';
+        }
+
+        function buildSafeFileName(title, ext) {
+            const baseName = (title || 'gallery_media')
+                .replace(/[^a-z0-9\s-]/gi, '')
+                .trim()
+                .replace(/\s+/g, '_')
+                .substring(0, 60);
+
+            return `${baseName || 'gallery_media'}${ext}`;
+        }
+
+        function triggerFileDownload(blob, fileName) {
+            const blobUrl = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = blobUrl;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+        }
+
+        async function downloadGalleryMedia(url, title, type, btnElement) {
+            const resolvedUrl = resolveImageUrl(url);
+            if (!resolvedUrl || !isSafeUrl(resolvedUrl)) return;
+
+            const originalHTML = btnElement ? btnElement.innerHTML : '';
+
+            if (btnElement) {
+                btnElement.disabled = true;
+                btnElement.innerHTML = 'Saving...';
+            }
+
+            try {
+                const response = await fetch(resolvedUrl);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+                const blob = await response.blob();
+                const ext = getMediaExtension(resolvedUrl, type);
+                const fileName = buildSafeFileName(title, ext);
+
+                triggerFileDownload(blob, fileName);
+            } catch (err) {
+                console.error('Direct download failed, opening file in new tab:', err);
+                window.open(resolvedUrl, '_blank', 'noopener,noreferrer');
+            } finally {
+                if (btnElement) {
+                    btnElement.disabled = false;
+                    btnElement.innerHTML = originalHTML;
+                }
+            }
+        }
+
+        function renderGalleryFilters() {
             const filterBar = document.getElementById('galleryFilterBar');
+            if (!filterBar) return;
+
             filterBar.innerHTML = galleryCategories.map(cat => {
-                const label = cat === 'All' ? 'All Events' : (cat === 'Achievements' ? 'Achievements & Honors' : cat);
-                const activeClass = currentGalleryFilter === cat ? 'active' : '';
-                return `<button type="button" class="filter-btn ${activeClass}" onclick="filterGallery('${escapeJsSingle(cat)}')">${escapeHtml(label)}</button>`;
+                const activeClass = activeGalleryCategory === cat ? 'active' : '';
+                return `<button type="button" class="filter-btn ${activeClass}" onclick="filterGallery('${escapeJsSingle(cat)}')">${escapeHtml(cat)}</button>`;
             }).join('');
+        }
 
+        function renderGallery() {
+            renderGalleryFilters();
             const container = document.getElementById('galleryContainer');
-            const filtered = currentGalleryFilter === 'All'
-                ? siteState.gallery
-                : siteState.gallery.filter(item => item.category === currentGalleryFilter);
+            if (!container) return;
 
-            container.innerHTML = filtered.length ? filtered.map(item => {
+            const items = activeGalleryCategory === 'All Events'
+                ? siteState.gallery
+                : siteState.gallery.filter(item => item.category === activeGalleryCategory);
+
+            if (!items || items.length === 0) {
+                container.innerHTML = `<p style="color: var(--text-muted); grid-column: 1/-1;">No media available in this category.</p>`;
+                return;
+            }
+
+            container.innerHTML = items.map(item => {
                 const resolvedSrc = resolveImageUrl(item.src);
                 const safeSrc = isSafeUrl(resolvedSrc) ? resolvedSrc : '';
                 const fallbackSrc = getLocalFallback(item.src);
@@ -2508,6 +2641,7 @@
                 const safeTitleJs = escapeJsSingle(item.title);
                 const safeSrcJs = escapeJsSingle(safeSrc);
                 const safeFallbackJs = escapeJsSingle(fallbackSrc);
+                const safeTypeJs = escapeJsSingle(item.type || 'image');
                 let mediaHtml = '';
 
                 if (item.type === 'image') {
@@ -2522,26 +2656,38 @@
                     if (ytEmbed) {
                         mediaHtml = `<iframe src="${escapeHtml(ytEmbed)}" title="${safeTitleAttr}" allowfullscreen></iframe>`;
                     } else if (safeSrc) {
-                        mediaHtml = `<video src="${escapeHtml(safeSrc)}" controls></video>`;
+                        mediaHtml = `<video src="${escapeHtml(safeSrc)}" controls preload="metadata"></video>`;
                     } else {
                         mediaHtml = `<div class="gallery-media-wrapper"><img src="${escapeHtml(createPlaceholderDataUrl(item.title))}" alt="${safeTitleAttr}"></div>`;
                     }
                 }
 
+                const viewActionHtml = item.type === 'image'
+                    ? `<button type="button" class="btn-view-media" onclick="openLightbox('${safeSrcJs || createPlaceholderDataUrl(item.title)}', '${safeTitleJs}')">Full View</button>`
+                    : '';
+
                 return `
                     <div class="gallery-card">
                         ${mediaHtml}
                         <div class="gallery-meta">
-                            <div class="gallery-cat">${escapeHtml(item.category)}</div>
-                            <div class="gallery-title">${escapeHtml(item.title)}</div>
+                            <div>
+                                <div class="gallery-cat">${escapeHtml(item.category)}</div>
+                                <div class="gallery-title">${escapeHtml(item.title)}</div>
+                            </div>
+                            <div class="gallery-actions">
+                                ${viewActionHtml}
+                                <button type="button" class="btn-save-media" onclick="downloadGalleryMedia('${safeSrcJs}', '${safeTitleJs}', '${safeTypeJs}', this)">
+                                    ⬇ Save ${item.type === 'video' ? 'Video' : 'Photo'}
+                                </button>
+                            </div>
                         </div>
                     </div>
                 `;
-            }).join('') : `<p style="color:var(--text-muted);">No photos or videos found in this category.</p>`;
+            }).join('');
         }
 
         function filterGallery(category) {
-            currentGalleryFilter = category;
+            activeGalleryCategory = category;
             renderGallery();
         }
 
@@ -2549,23 +2695,39 @@
         let lightboxIndex = -1;
 
         function getFilteredGalleryImageItems() {
-            const filtered = currentGalleryFilter === 'All'
+            const filtered = activeGalleryCategory === 'All Events'
                 ? siteState.gallery
-                : siteState.gallery.filter(item => item.category === currentGalleryFilter);
+                : siteState.gallery.filter(item => item.category === activeGalleryCategory);
             return filtered.filter(item => item.type === 'image');
+        }
+
+        function syncLightboxSaveButton(item) {
+            const saveBtn = document.getElementById('lightboxSaveBtn');
+            if (!saveBtn) return;
+            if (!item || !item.src || !isSafeUrl(resolveImageUrl(item.src))) {
+                saveBtn.style.display = 'none';
+                return;
+            }
+            saveBtn.style.display = 'inline-flex';
+            saveBtn.onclick = () => downloadGalleryMedia(item.src, item.title, item.type || 'image', saveBtn);
         }
 
         function openLightbox(src, title) {
             lightboxItems = getFilteredGalleryImageItems();
             lightboxIndex = lightboxItems.findIndex(item => item.title === title);
+            const matchedItem = lightboxIndex > -1 ? lightboxItems[lightboxIndex] : { title, src, type: 'image' };
+
             const img = document.getElementById('lightboxImg');
             img.dataset.step = '';
             img.alt = title || 'Full Resolution Event Photo';
             img.src = src || createPlaceholderDataUrl(title);
             document.getElementById('lightboxCaption').textContent = title || '';
+
             const hasMultiple = lightboxItems.length > 1 && lightboxIndex > -1;
             document.getElementById('lightboxPrevBtn').style.display = hasMultiple ? 'inline-flex' : 'none';
             document.getElementById('lightboxNextBtn').style.display = hasMultiple ? 'inline-flex' : 'none';
+            syncLightboxSaveButton(matchedItem);
+
             document.getElementById('lightboxModal').classList.add('open');
         }
 
@@ -2580,6 +2742,7 @@
             img.alt = nextItem.title || 'Full Resolution Event Photo';
             img.src = safeSrc;
             document.getElementById('lightboxCaption').textContent = nextItem.title || '';
+            syncLightboxSaveButton(nextItem);
         }
 
         function closeLightbox() {
@@ -2987,101 +3150,95 @@
         /* =========================================================================
            8. HOURLY AUTO-REFRESHING INDIAN & WORLD PHILOSOPHER QUOTES
            ========================================================================= */
- const worldPhilosopherQuotes = [
-    { text: "Climbing to the top demands strength, whether it is to the top of Mount Everest or to the top of your career.", author: "Dr. A. P. J. Abdul Kalam (India)", subjectKey: "kalam" },
-    { text: "Excellence happens not by accident. It is a process.", author: "Dr. A. P. J. Abdul Kalam (India)", subjectKey: "kalam" },
-    { text: "Science is a beautiful gift to humanity; we should not distort it.", author: "Dr. A. P. J. Abdul Kalam (India)", subjectKey: "kalam" },
-    { text: "If you want to shine like a sun, first burn like a sun.", author: "Dr. A. P. J. Abdul Kalam (India)", subjectKey: "kalam" },
-    { text: "The end of education is character.", author: "Dr. Sarvepalli Radhakrishnan (India)" },
-    { text: "Teaching is not a profession, it is a way of life.", author: "Dr. Sarvepalli Radhakrishnan (India)" },
-    { text: "Faith is the bird that feels the light when the dawn is still dark.", author: "Rabindranath Tagore (India)", subjectKey: "tagore" },
-    { text: "The highest education is that which does not merely give us information but makes our life in harmony with all existence.", author: "Rabindranath Tagore (India)", subjectKey: "tagore" },
-    { text: "Clouds come floating into my life, no longer to carry rain or usher storm, but to add color to my sunset sky.", author: "Rabindranath Tagore (India)", subjectKey: "tagore" },
-    { text: "Take up one idea. Make that one idea your life.", author: "Swami Vivekananda (India)", subjectKey: "vivekananda" },
-    { text: "Talk to yourself once in a day, otherwise you may miss meeting an intelligent person in this world.", author: "Swami Vivekananda (India)", subjectKey: "vivekananda" },
-    { text: "We are what our thoughts have made us; so take care about what you think.", author: "Swami Vivekananda (India)", subjectKey: "vivekananda" },
-    { text: "The essence of science lies not in costly apparatus, but in independent thinking and relentless curiosity.", author: "Sir C. V. Raman (India)", subjectKey: "cvRaman" },
-    { text: "An equation for me has no meaning unless it expresses a thought of God.", author: "Srinivasa Ramanujan (India)", subjectKey: "ramanujan" },
-    { text: "When India builds world-class scientific institutions at home, its brightest minds will build the nation's future.", author: "Dr. Homi J. Bhabha (India)", subjectKey: "bhabha" },
-    { text: "True relevance comes from applying science and technology directly to the real problems of society.", author: "Dr. Vikram Sarabhai (India)", subjectKey: "sarabhai" },
-    { text: "Cultivation of mind should be the ultimate aim of human existence.", author: "Dr. B. R. Ambedkar (India)", subjectKey: "ambedkar" },
-    { text: "Freedom of mind is as much more important to us as freedom of our life and limb.", author: "Dr. B. R. Ambedkar (India)", subjectKey: "ambedkar" },
-    { text: "Industrialize or perish—disciplined engineering and hard work build national prosperity.", author: "Sir M. Visvesvaraya (India)", subjectKey: "visvesvaraya" },
-    { text: "If agriculture goes wrong, nothing else in the nation's economy will have a chance to go right.", author: "Dr. M. S. Swaminathan (India)", subjectKey: "swaminathan" },
-    { text: "Science and engineering recognize no barriers—only dedication, precision, and determination.", author: "Dr. Tessy Thomas (India)", subjectKey: "tessyThomas" },
-    { text: "Every failed test is a goldmine of engineering data; understanding failure leads to historic success.", author: "Dr. S. Somanath (India)", subjectKey: "somanath" },
-    { text: "Passion and perseverance in the laboratory matter far more than privilege.", author: "Prof. C. N. R. Rao (India)", subjectKey: "cnrRao" },
-    { text: "Awaken, arise, and educate—knowledge is the sharpest tool to uplift society.", author: "Savitribai Phule (India)", subjectKey: "savitribaiPhule" },
+        const worldPhilosopherQuotes = [
+            { text: "Climbing to the top demands strength, whether it is to the top of Mount Everest or to the top of your career.", author: "Dr. A. P. J. Abdul Kalam (India)", subjectKey: "kalam" },
+            { text: "Excellence happens not by accident. It is a process.", author: "Dr. A. P. J. Abdul Kalam (India)", subjectKey: "kalam" },
+            { text: "Science is a beautiful gift to humanity; we should not distort it.", author: "Dr. A. P. J. Abdul Kalam (India)", subjectKey: "kalam" },
+            { text: "If you want to shine like a sun, first burn like a sun.", author: "Dr. A. P. J. Abdul Kalam (India)", subjectKey: "kalam" },
+            { text: "The end of education is character.", author: "Dr. Sarvepalli Radhakrishnan (India)" },
+            { text: "Teaching is not a profession, it is a way of life.", author: "Dr. Sarvepalli Radhakrishnan (India)" },
+            { text: "Faith is the bird that feels the light when the dawn is still dark.", author: "Rabindranath Tagore (India)", subjectKey: "tagore" },
+            { text: "The highest education is that which does not merely give us information but makes our life in harmony with all existence.", author: "Rabindranath Tagore (India)", subjectKey: "tagore" },
+            { text: "Clouds come floating into my life, no longer to carry rain or usher storm, but to add color to my sunset sky.", author: "Rabindranath Tagore (India)", subjectKey: "tagore" },
+            { text: "Take up one idea. Make that one idea your life.", author: "Swami Vivekananda (India)", subjectKey: "vivekananda" },
+            { text: "Talk to yourself once in a day, otherwise you may miss meeting an intelligent person in this world.", author: "Swami Vivekananda (India)", subjectKey: "vivekananda" },
+            { text: "We are what our thoughts have made us; so take care about what you think.", author: "Swami Vivekananda (India)", subjectKey: "vivekananda" },
+            { text: "The essence of science lies not in costly apparatus, but in independent thinking and relentless curiosity.", author: "Sir C. V. Raman (India)", subjectKey: "cvRaman" },
+            { text: "An equation for me has no meaning unless it expresses a thought of God.", author: "Srinivasa Ramanujan (India)", subjectKey: "ramanujan" },
+            { text: "When India builds world-class scientific institutions at home, its brightest minds will build the nation's future.", author: "Dr. Homi J. Bhabha (India)", subjectKey: "bhabha" },
+            { text: "True relevance comes from applying science and technology directly to the real problems of society.", author: "Dr. Vikram Sarabhai (India)", subjectKey: "sarabhai" },
+            { text: "Cultivation of mind should be the ultimate aim of human existence.", author: "Dr. B. R. Ambedkar (India)", subjectKey: "ambedkar" },
+            { text: "Freedom of mind is as much more important to us as freedom of our life and limb.", author: "Dr. B. R. Ambedkar (India)", subjectKey: "ambedkar" },
+            { text: "Industrialize or perish—disciplined engineering and hard work build national prosperity.", author: "Sir M. Visvesvaraya (India)", subjectKey: "visvesvaraya" },
+            { text: "If agriculture goes wrong, nothing else in the nation's economy will have a chance to go right.", author: "Dr. M. S. Swaminathan (India)", subjectKey: "swaminathan" },
+            { text: "Science and engineering recognize no barriers—only dedication, precision, and determination.", author: "Dr. Tessy Thomas (India)", subjectKey: "tessyThomas" },
+            { text: "Every failed test is a goldmine of engineering data; understanding failure leads to historic success.", author: "Dr. S. Somanath (India)", subjectKey: "somanath" },
+            { text: "Passion and perseverance in the laboratory matter far more than privilege.", author: "Prof. C. N. R. Rao (India)", subjectKey: "cnrRao" },
+            { text: "Awaken, arise, and educate—knowledge is the sharpest tool to uplift society.", author: "Savitribai Phule (India)", subjectKey: "savitribaiPhule" },
+            { text: "The only thing I know is that I know nothing.", author: "Socrates (Ancient Greece)", subjectKey: "socrates" },
+            { text: "An unexamined life is not worth living.", author: "Socrates (Ancient Greece)", subjectKey: "socrates" },
+            { text: "Knowing yourself is the beginning of all wisdom.", author: "Aristotle (Ancient Greece)", subjectKey: "aristotle" },
+            { text: "Happiness depends upon ourselves.", author: "Aristotle (Ancient Greece)", subjectKey: "aristotle" },
+            { text: "The roots of education are bitter, but the fruit is sweet.", author: "Aristotle (Ancient Greece)", subjectKey: "aristotle" },
+            { text: "We are what we repeatedly do. Excellence, then, is not an act, but a habit.", author: "Aristotle (Ancient Greece)", subjectKey: "aristotle" },
+            { text: "It is not that we have a short time to live, but that we waste a lot of it.", author: "Seneca (Ancient Rome)", subjectKey: "marcusAurelius" },
+            { text: "Luck is what happens when preparation meets opportunity.", author: "Seneca (Ancient Rome)", subjectKey: "marcusAurelius" },
+            { text: "Waste no more time arguing about what a good person should be. Be one.", author: "Marcus Aurelius (Ancient Rome)", subjectKey: "marcusAurelius" },
+            { text: "The happiness of your life depends upon the quality of your thoughts.", author: "Marcus Aurelius (Ancient Rome)", subjectKey: "marcusAurelius" },
+            { text: "You have power over your mind—not outside events. Realize this, and you will find strength.", author: "Marcus Aurelius (Ancient Rome)", subjectKey: "marcusAurelius" },
+            { text: "He who conquers himself is the mightiest warrior.", author: "Confucius (China)", subjectKey: "confucius" },
+            { text: "Real knowledge is to know the extent of one's ignorance.", author: "Confucius (China)", subjectKey: "confucius" },
+            { text: "It does not matter how slowly you go so long as you do not stop.", author: "Confucius (China)", subjectKey: "confucius" },
+            { text: "A good traveler has no fixed plans and is not intent on arriving.", author: "Lao Tzu (China)", subjectKey: "confucius" },
+            { text: "Nature does not hurry, yet everything is accomplished.", author: "Lao Tzu (China)", subjectKey: "confucius" },
+            { text: "The journey of a thousand miles begins with a single step.", author: "Lao Tzu (China)", subjectKey: "confucius" },
+            { text: "Simplicity is the ultimate sophistication.", author: "Leonardo da Vinci (Italy)", subjectKey: "leonardoDaVinci" },
+            { text: "Experience is the mother of all wisdom.", author: "Leonardo da Vinci (Italy)", subjectKey: "leonardoDaVinci" },
+            { text: "The true sign of intelligence is not knowledge but imagination.", author: "Albert Einstein (Germany / USA)", subjectKey: "einstein" },
+            { text: "Peace cannot be kept by force; it can only be achieved by understanding.", author: "Albert Einstein (Germany / USA)", subjectKey: "einstein" },
+            { text: "In the middle of difficulty lies opportunity.", author: "Albert Einstein (Germany / USA)", subjectKey: "einstein" },
+            { text: "Wonder is the beginning of wisdom in every inquiring mind.", author: "Socrates (Ancient Greece)", subjectKey: "socrates" },
+            { text: "Patience and perseverance have a magical effect before which difficulties disappear.", author: "John Quincy Adams (USA)" },
+            { text: "Imagination is more important than knowledge.", author: "Albert Einstein (Germany / USA)", subjectKey: "einstein" },
+            { text: "The important thing is not to stop questioning.", author: "Albert Einstein (Germany / USA)", subjectKey: "einstein" },
+            { text: "Nothing in life is to be feared; it is only to be understood.", author: "Marie Curie (Poland / France)", subjectKey: "marieCurie" },
+            { text: "Be less curious about people and more curious about ideas.", author: "Marie Curie (Poland / France)", subjectKey: "marieCurie" },
+            { text: "Somewhere, something incredible is waiting to be known.", author: "Carl Sagan (USA)", subjectKey: "carlSagan" },
+            { text: "Science is a way of thinking much more than it is a body of knowledge.", author: "Carl Sagan (USA)", subjectKey: "carlSagan" },
+            { text: "If I have seen further, it is by standing on the shoulders of giants.", author: "Isaac Newton (England)", subjectKey: "isaacNewton" },
+            { text: "Genius is one percent inspiration and ninety-nine percent perspiration.", author: "Thomas Edison (USA)", subjectKey: "thomasEdison" },
+            { text: "I have not failed. I've just found 10,000 ways that won't work.", author: "Thomas Edison (USA)", subjectKey: "thomasEdison" },
+            { text: "The science of today is the technology of tomorrow.", author: "Edward Teller (Hungary / USA)" },
+            { text: "Research is what I'm doing when I don't know what I'm doing.", author: "Wernher von Braun (Germany / USA)", subjectKey: "wernherVonBraun" },
+            { text: "Measure what can be measured, and make measurable what cannot be measured.", author: "Galileo Galilei (Italy)", subjectKey: "galileo" },
+            { text: "If I cannot explain something in simple terms, I haven't understood it well enough.", author: "Richard P. Feynman (USA)", subjectKey: "richardFeynman" },
+            { text: "Look up at the stars and not down at your feet.", author: "Stephen Hawking (United Kingdom)", subjectKey: "stephenHawking" },
+            { text: "Intelligence is the ability to adapt to change.", author: "Stephen Hawking (United Kingdom)", subjectKey: "stephenHawking" },
+            { text: "Nothing is too wonderful to be true if it be consistent with the laws of nature.", author: "Michael Faraday (England)", subjectKey: "michaelFaraday" },
+            { text: "The present is theirs; the future, for which I really worked, is mine.", author: "Nikola Tesla (Serbia / USA)", subjectKey: "nikolaTesla" },
+            { text: "In the fields of observation chance favors only the prepared mind.", author: "Louis Pasteur (France)", subjectKey: "louisPasteur" },
+            { text: "It is not the strongest of the species that survives, nor the most intelligent, but the most adaptable.", author: "Charles Darwin (England)", subjectKey: "charlesDarwin" },
+            { text: "Science and everyday life cannot and should not be separated.", author: "Rosalind Franklin (United Kingdom)", subjectKey: "rosalindFranklin" },
+            { text: "Those who can imagine anything can create the impossible.", author: "Alan Turing (United Kingdom)", subjectKey: "alanTuring" },
+            { text: "The analytical engine has no pretensions to originate anything; it can do whatever we know how to order it to perform.", author: "Ada Lovelace (United Kingdom)", subjectKey: "adaLovelace" },
+            { text: "Crossing disciplines—from physics to biology—reveals the sharpest truths of nature.", author: "Dr. Venkatraman Ramakrishnan (India / UK)", subjectKey: "venkiRamakrishnan" },
+            { text: "Precision and patience turn experimental observation into lasting discovery.", author: "Dr. Har Gobind Khorana (India / USA)", subjectKey: "khorana" },
+            { text: "Education is the most powerful weapon which you can use to change the world.", author: "Nelson Mandela (South Africa)", subjectKey: "nelsonMandela" },
+            { text: "An investment in knowledge pays the best interest.", author: "Benjamin Franklin (USA)" },
+            { text: "Tell me and I forget, teach me and I may remember, involve me and I learn.", author: "Benjamin Franklin (USA)" },
+            { text: "Learning never exhausts the mind.", author: "Leonardo da Vinci (Italy)", subjectKey: "leonardoDaVinci" },
+            { text: "The beautiful thing about learning is that nobody can take it away from you.", author: "B. B. King (USA)" },
+            { text: "The mind is not a vessel to be filled, but a fire to be kindled.", author: "Plutarch (Ancient Greece)", subjectKey: "socrates" },
+            { text: "One child, one teacher, one book, and one pen can change the world.", author: "Malala Yousafzai (Pakistan)", subjectKey: "malala" },
+            { text: "A learn-it-all mindset will always outperform a know-it-all mindset.", author: "Satya Nadella (India / USA)", subjectKey: "satyaNadella" },
+            { text: "Stay hungry, stay foolish.", author: "Steve Jobs (USA)", subjectKey: "steveJobs" },
+            { text: "The only true wisdom is in knowing you know nothing.", author: "Socrates (Ancient Greece)", subjectKey: "socrates" },
+            { text: "Live as if you were to die tomorrow. Learn as if you were to live forever.", author: "Mahatma Gandhi (India)", subjectKey: "gandhi" }
+        ];
 
-    // ==================== WORLD PHILOSOPHERS & THINKERS (25 - 48) ====================
-    { text: "The only thing I know is that I know nothing.", author: "Socrates (Ancient Greece)", subjectKey: "socrates" },
-    { text: "An unexamined life is not worth living.", author: "Socrates (Ancient Greece)", subjectKey: "socrates" },
-    { text: "Knowing yourself is the beginning of all wisdom.", author: "Aristotle (Ancient Greece)", subjectKey: "aristotle" },
-    { text: "Happiness depends upon ourselves.", author: "Aristotle (Ancient Greece)", subjectKey: "aristotle" },
-    { text: "The roots of education are bitter, but the fruit is sweet.", author: "Aristotle (Ancient Greece)", subjectKey: "aristotle" },
-    { text: "We are what we repeatedly do. Excellence, then, is not an act, but a habit.", author: "Aristotle (Ancient Greece)", subjectKey: "aristotle" },
-    { text: "It is not that we have a short time to live, but that we waste a lot of it.", author: "Seneca (Ancient Rome)", subjectKey: "marcusAurelius" },
-    { text: "Luck is what happens when preparation meets opportunity.", author: "Seneca (Ancient Rome)", subjectKey: "marcusAurelius" },
-    { text: "Waste no more time arguing about what a good person should be. Be one.", author: "Marcus Aurelius (Ancient Rome)", subjectKey: "marcusAurelius" },
-    { text: "The happiness of your life depends upon the quality of your thoughts.", author: "Marcus Aurelius (Ancient Rome)", subjectKey: "marcusAurelius" },
-    { text: "You have power over your mind—not outside events. Realize this, and you will find strength.", author: "Marcus Aurelius (Ancient Rome)", subjectKey: "marcusAurelius" },
-    { text: "He who conquers himself is the mightiest warrior.", author: "Confucius (China)", subjectKey: "confucius" },
-    { text: "Real knowledge is to know the extent of one's ignorance.", author: "Confucius (China)", subjectKey: "confucius" },
-    { text: "It does not matter how slowly you go so long as you do not stop.", author: "Confucius (China)", subjectKey: "confucius" },
-    { text: "A good traveler has no fixed plans and is not intent on arriving.", author: "Lao Tzu (China)", subjectKey: "confucius" },
-    { text: "Nature does not hurry, yet everything is accomplished.", author: "Lao Tzu (China)", subjectKey: "confucius" },
-    { text: "The journey of a thousand miles begins with a single step.", author: "Lao Tzu (China)", subjectKey: "confucius" },
-    { text: "Simplicity is the ultimate sophistication.", author: "Leonardo da Vinci (Italy)", subjectKey: "leonardoDaVinci" },
-    { text: "Experience is the mother of all wisdom.", author: "Leonardo da Vinci (Italy)", subjectKey: "leonardoDaVinci" },
-    { text: "The true sign of intelligence is not knowledge but imagination.", author: "Albert Einstein (Germany / USA)", subjectKey: "einstein" },
-    { text: "Peace cannot be kept by force; it can only be achieved by understanding.", author: "Albert Einstein (Germany / USA)", subjectKey: "einstein" },
-    { text: "In the middle of difficulty lies opportunity.", author: "Albert Einstein (Germany / USA)", subjectKey: "einstein" },
-    { text: "Wonder is the beginning of wisdom in every inquiring mind.", author: "Socrates (Ancient Greece)", subjectKey: "socrates" },
-    { text: "Patience and perseverance have a magical effect before which difficulties disappear.", author: "John Quincy Adams (USA)" },
-
-    // ==================== SCIENCE, INNOVATION & DISCOVERY (49 - 72) ====================
-    { text: "Imagination is more important than knowledge.", author: "Albert Einstein (Germany / USA)", subjectKey: "einstein" },
-    { text: "The important thing is not to stop questioning.", author: "Albert Einstein (Germany / USA)", subjectKey: "einstein" },
-    { text: "Nothing in life is to be feared; it is only to be understood.", author: "Marie Curie (Poland / France)", subjectKey: "marieCurie" },
-    { text: "Be less curious about people and more curious about ideas.", author: "Marie Curie (Poland / France)", subjectKey: "marieCurie" },
-    { text: "Somewhere, something incredible is waiting to be known.", author: "Carl Sagan (USA)", subjectKey: "carlSagan" },
-    { text: "Science is a way of thinking much more than it is a body of knowledge.", author: "Carl Sagan (USA)", subjectKey: "carlSagan" },
-    { text: "If I have seen further, it is by standing on the shoulders of giants.", author: "Isaac Newton (England)", subjectKey: "isaacNewton" },
-    { text: "Genius is one percent inspiration and ninety-nine percent perspiration.", author: "Thomas Edison (USA)", subjectKey: "thomasEdison" },
-    { text: "I have not failed. I've just found 10,000 ways that won't work.", author: "Thomas Edison (USA)", subjectKey: "thomasEdison" },
-    { text: "The science of today is the technology of tomorrow.", author: "Edward Teller (Hungary / USA)" },
-    { text: "Research is what I'm doing when I don't know what I'm doing.", author: "Wernher von Braun (Germany / USA)", subjectKey: "wernherVonBraun" },
-    { text: "Measure what can be measured, and make measurable what cannot be measured.", author: "Galileo Galilei (Italy)", subjectKey: "galileo" },
-    { text: "If I cannot explain something in simple terms, I haven't understood it well enough.", author: "Richard P. Feynman (USA)", subjectKey: "richardFeynman" },
-    { text: "Look up at the stars and not down at your feet.", author: "Stephen Hawking (United Kingdom)", subjectKey: "stephenHawking" },
-    { text: "Intelligence is the ability to adapt to change.", author: "Stephen Hawking (United Kingdom)", subjectKey: "stephenHawking" },
-    { text: "Nothing is too wonderful to be true if it be consistent with the laws of nature.", author: "Michael Faraday (England)", subjectKey: "michaelFaraday" },
-    { text: "The present is theirs; the future, for which I really worked, is mine.", author: "Nikola Tesla (Serbia / USA)", subjectKey: "nikolaTesla" },
-    { text: "In the fields of observation chance favors only the prepared mind.", author: "Louis Pasteur (France)", subjectKey: "louisPasteur" },
-    { text: "It is not the strongest of the species that survives, nor the most intelligent, but the most adaptable.", author: "Charles Darwin (England)", subjectKey: "charlesDarwin" },
-    { text: "Science and everyday life cannot and should not be separated.", author: "Rosalind Franklin (United Kingdom)", subjectKey: "rosalindFranklin" },
-    { text: "Those who can imagine anything can create the impossible.", author: "Alan Turing (United Kingdom)", subjectKey: "alanTuring" },
-    { text: "The analytical engine has no pretensions to originate anything; it can do whatever we know how to order it to perform.", author: "Ada Lovelace (United Kingdom)", subjectKey: "adaLovelace" },
-    { text: "Crossing disciplines—from physics to biology—reveals the sharpest truths of nature.", author: "Dr. Venkatraman Ramakrishnan (India / UK)", subjectKey: "venkiRamakrishnan" },
-    { text: "Precision and patience turn experimental observation into lasting discovery.", author: "Dr. Har Gobind Khorana (India / USA)", subjectKey: "khorana" },
-
-    // ==================== EDUCATION, KNOWLEDGE & LEARNING (73 - 86) ====================
-    { text: "Education is the most powerful weapon which you can use to change the world.", author: "Nelson Mandela (South Africa)", subjectKey: "nelsonMandela" },
-    { text: "An investment in knowledge pays the best interest.", author: "Benjamin Franklin (USA)" },
-    { text: "Tell me and I forget, teach me and I may remember, involve me and I learn.", author: "Benjamin Franklin (USA)" },
-    { text: "Learning never exhausts the mind.", author: "Leonardo da Vinci (Italy)", subjectKey: "leonardoDaVinci" },
-    { text: "The beautiful thing about learning is that nobody can take it away from you.", author: "B. B. King (USA)" },
-    { text: "The mind is not a vessel to be filled, but a fire to be kindled.", author: "Plutarch (Ancient Greece)", subjectKey: "socrates" },
-    { text: "One child, one teacher, one book, and one pen can change the world.", author: "Malala Yousafzai (Pakistan)", subjectKey: "malala" },
-    { text: "A learn-it-all mindset will always outperform a know-it-all mindset.", author: "Satya Nadella (India / USA)", subjectKey: "satyaNadella" },
-    { text: "Stay hungry, stay foolish.", author: "Steve Jobs (USA)", subjectKey: "steveJobs" },
-    { text: "The only true wisdom is in knowing you know nothing.", author: "Socrates (Ancient Greece)", subjectKey: "socrates" },
-    { text: "Live as if you were to die tomorrow. Learn as if you were to live forever.", author: "Mahatma Gandhi (India)", subjectKey: "gandhi" } // <-- wait: let's remove this too!
-];
         async function fetchPhilosopherQuote() {
             const quoteTextEl = document.getElementById('quoteText');
             const quoteAuthorEl = document.getElementById('quoteAuthor');
-            const quoteStatusEl = document.getElementById('quoteStatus');
 
             const hourSlot = Math.floor(Date.now() / 3600000);
             if (hourSlot % 2 === 0) {
