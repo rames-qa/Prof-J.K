@@ -2556,89 +2556,92 @@
         /* =========================================================================
            3. PROFILE, HERO, ABOUT, SOLUTIONS & CONTACT RENDERING
            ========================================================================= */
-        function renderProfileAndContact() {
-            const p = siteState.profile;
-            const resolvedAvatar = resolveImageUrl(p.avatar) || 'Picture1.jpg';
-            const cleanTel = (p.phone || '').replace(/[^+\d]/g, '');
+		   function renderProfileAndContact() {
+		       const p = siteState.profile;
+		       const resolvedAvatar = resolveImageUrl(p.avatar) || 'Picture1.jpg';
+		       const cleanTel = (p.phone || '').replace(/[^+\d]/g, '');
 
-            document.getElementById('sidebarName').textContent = p.shortName;
-            document.getElementById('mobileBrandName').textContent = p.shortName;
-            document.getElementById('sidebarBadge').textContent = p.badge;
-            document.getElementById('sidebarLocation').textContent = p.location;
+		       document.getElementById('sidebarName').textContent = p.shortName;
+		       document.getElementById('mobileBrandName').textContent = p.shortName;
+		       document.getElementById('sidebarBadge').textContent = p.badge;
 
-            ['sidebarProfileImg', 'mobileProfileImg'].forEach(id => {
-                const img = document.getElementById(id);
-                if (img) {
-                    img.dataset.step = '';
-                    img.alt = p.name;
-                    img.src = resolvedAvatar;
-                }
-            });
+		       const sidebarLocEl = document.getElementById('sidebarLocation');
+		       if (sidebarLocEl) {
+		           sidebarLocEl.textContent = p.location;
+		       }
 
-            const sideCall = document.getElementById('sidebarCallLink');
-            sideCall.href = 'tel:' + cleanTel;
-            sideCall.textContent = '📞 Call: ' + p.phone;
+		       ['sidebarProfileImg', 'mobileProfileImg'].forEach(id => {
+		           const img = document.getElementById(id);
+		           if (img) {
+		               img.dataset.step = '';
+		               img.alt = p.name;
+		               img.src = resolvedAvatar;
+		           }
+		       });
 
-            const cleanWaNumber = (p.phone || '').replace(/\D/g, '');
-            const heroWhatsApp = document.getElementById('heroWhatsAppLink');
-            if (heroWhatsApp && cleanWaNumber) {
-                const cleanName = (p.name || 'Prof. K. Jayaraman').replace(/\s*\([^)]*\)/g, '').trim() || 'Prof. K. Jayaraman';
-                const greetingText = encodeURIComponent(`Hello ${cleanName} , I would like to connect with you.`);
-                heroWhatsApp.href = `https://wa.me/${cleanWaNumber}?text=${greetingText}`;
-            }
+		       const sideCall = document.getElementById('sidebarCallLink');
+		       sideCall.href = 'tel:' + cleanTel;
+		       sideCall.textContent = '📞 Call: ' + p.phone;
 
-            document.getElementById('heroTitle').textContent = p.name;
-            document.getElementById('heroSubtitle').textContent = p.subtitle;
-            document.getElementById('heroBio').textContent = p.bio;
+		       const cleanWaNumber = (p.phone || '').replace(/\D/g, '');
+		       const heroWhatsApp = document.getElementById('heroWhatsAppLink');
+		       if (heroWhatsApp && cleanWaNumber) {
+		           const cleanName = (p.name || 'Prof. K. Jayaraman').replace(/\s*\([^)]*\)/g, '').trim() || 'Prof. K. Jayaraman';
+		           const greetingText = encodeURIComponent(`Hello ${cleanName} , I would like to connect with you.`);
+		           heroWhatsApp.href = `https://wa.me/${cleanWaNumber}?text=${greetingText}`;
+		       }
 
-            const aboutUl = document.getElementById('aboutListContainer');
-            aboutUl.innerHTML = (siteState.aboutBullets || []).map(item =>
-                `<li><strong>${escapeHtml(item.title)}:</strong> ${escapeHtml(item.body)}</li>`
-            ).join('');
+		       document.getElementById('heroTitle').textContent = p.name;
+		       document.getElementById('heroSubtitle').textContent = p.subtitle;
+		       document.getElementById('heroBio').textContent = p.bio;
 
-            const evoGrid = document.getElementById('aboutEvolutionGrid');
-            evoGrid.innerHTML = (siteState.aboutEvolution || []).map(evo => {
-                const badges = String(evo.body || '').split(',').map(b => b.trim()).filter(Boolean)
-                    .map(b => `<span class="t-badge">${escapeHtml(b)}</span>`).join('');
-                return `
-                    <div class="evo-card">
-                        <h4>${escapeHtml(evo.title)}</h4>
-                        <div class="timeline-badges">${badges}</div>
-                    </div>
-                `;
-            }).join('');
+		       const aboutUl = document.getElementById('aboutListContainer');
+		       aboutUl.innerHTML = (siteState.aboutBullets || []).map(item =>
+		           `<li><strong>${escapeHtml(item.title)}:</strong> ${escapeHtml(item.body)}</li>`
+		       ).join('');
 
-            document.getElementById('solutionsDomainsContainer').innerHTML = (siteState.solutionDomains || []).map(d =>
-                `<span class="t-badge">${escapeHtml(d.title)}</span>`
-            ).join('');
+		       const evoGrid = document.getElementById('aboutEvolutionGrid');
+		       evoGrid.innerHTML = (siteState.aboutEvolution || []).map(evo => {
+		           const badges = String(evo.body || '').split(',').map(b => b.trim()).filter(Boolean)
+		               .map(b => `<span class="t-badge">${escapeHtml(b)}</span>`).join('');
+		           return `
+		               <div class="evo-card">
+		                   <h4>${escapeHtml(evo.title)}</h4>
+		                   <div class="timeline-badges">${badges}</div>
+		               </div>
+		           `;
+		       }).join('');
 
-            document.getElementById('solutionsLifecycleContainer').innerHTML = (siteState.solutionLifecycle || []).map(step =>
-                `<div class="step-box"><span>${escapeHtml(step.title)}</span>${escapeHtml(step.body)}</div>`
-            ).join('');
+		       document.getElementById('solutionsDomainsContainer').innerHTML = (siteState.solutionDomains || []).map(d =>
+		           `<span class="t-badge">${escapeHtml(d.title)}</span>`
+		       ).join('');
 
-            const extraEmailHtml = p.email2 && isSafeUrl('mailto:' + p.email2)
-                ? `<a href="mailto:${escapeHtml(p.email2)}">${escapeHtml(p.email2)}</a>`
-                : '';
+		       document.getElementById('solutionsLifecycleContainer').innerHTML = (siteState.solutionLifecycle || []).map(step =>
+		           `<div class="step-box"><span>${escapeHtml(step.title)}</span>${escapeHtml(step.body)}</div>`
+		       ).join('');
 
-            document.getElementById('contactCardsGrid').innerHTML = `
-                <div class="contact-card">
-                    <h4>📍 Location</h4>
-                    <p>${escapeHtml(p.location)}</p>
-                    <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 6px;">Available for Pan-India Institutional Visits</p>
-                </div>
-                <div class="contact-card">
-                    <h4>✉️ Direct Email</h4>
-                    <a href="mailto:${escapeHtml(p.email1)}">${escapeHtml(p.email1)}</a>
-                    ${extraEmailHtml}
-                </div>
-                <div class="contact-card">
-                    <h4>📞 Direct Mobile</h4>
-                    <p>${escapeHtml(p.phone)}</p>
-                    <a href="tel:${escapeHtml(cleanTel)}" class="dialer-btn">Tap to Call</a>
-                </div>
-            `;
-        }
+		       const extraEmailHtml = p.email2 && isSafeUrl('mailto:' + p.email2)
+		           ? `<a href="mailto:${escapeHtml(p.email2)}">${escapeHtml(p.email2)}</a>`
+		           : '';
 
+		       document.getElementById('contactCardsGrid').innerHTML = `
+		           <div class="contact-card">
+		               <h4>📍 Location</h4>
+		               <p>${escapeHtml(p.location)}</p>
+		               <p style="font-size: 0.85rem; color: #cbd5e1; margin-top: 6px;">Available for Pan-India Institutional Visits</p>
+		           </div>
+		           <div class="contact-card">
+		               <h4>✉️ Direct Email</h4>
+		               <a href="mailto:${escapeHtml(p.email1)}">${escapeHtml(p.email1)}</a>
+		               ${extraEmailHtml}
+		           </div>
+		           <div class="contact-card">
+		               <h4>📞 Direct Mobile</h4>
+		               <p>${escapeHtml(p.phone)}</p>
+		               <a href="tel:${escapeHtml(cleanTel)}" class="dialer-btn">Tap to Call</a>
+		           </div>
+		       `;
+		   }
         /* =========================================================================
            4. NOTICE BOARD – LATEST UPDATES (HOME + DEDICATED NOTICE BOARD VIEW)
            ========================================================================= */
